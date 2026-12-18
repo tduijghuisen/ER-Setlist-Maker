@@ -179,6 +179,15 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mustard);outline
 .wordrow{display:flex;gap:6px;align-items:center}
 .wordrow input{flex:1}
 .addbtn{margin-top:10px}
+.fontgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.fontgrid{grid-template-columns:1fr}}
+.fontcard{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;border:3px solid var(--brown);border-radius:16px;padding:10px 12px;background:#fff;cursor:pointer;color:var(--brown);line-height:1.3}
+.fontcard.on{background:#FFF3C7;box-shadow:3px 4px 0 var(--sh)}
+.fontcard .fd{font-size:26px;line-height:1.05;color:var(--coral-2);font-weight:400}
+.fontcard .fp{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.fontcard .fb{font-size:13px;font-weight:700;margin-top:3px}
+.fontcard .fn{font-size:12px;font-weight:800;color:var(--muted);margin-top:6px}
+.fontcard.on .fn{color:var(--brown)}
 
 /* kleuren & emoji */
 .swatches{display:flex;gap:8px;flex-wrap:wrap}
@@ -251,6 +260,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--mustard);outline
         <h2>Welkom! Zo werkt het</h2>
         <ol>
           <li><b>Klik hieronder op een onderdeel</b> van de website om het open te klappen.</li>
+          <li>De <b>festivaldagen</b> staan in <b>Data &amp; plaatsen</b>. Een <b>lettertype</b> kies je onderaan uit een lijstje.</li>
           <li><b>Pas de tekst aan of kies een andere foto.</b> In het voorbeeld <span class="dsk">rechts</span><span class="mob">(knop "Voorbeeld" onderin)</span> zie je meteen hoe het eruitziet.</li>
           <li>Weet je niet waar iets staat? Klik op <b>👁 Waar staat dit?</b> — het voorbeeld springt erheen en laat het oplichten.</li>
           <li>Tevreden? Klik bovenaan op <b>🚀 Publiceren</b>. Na 1 à 2 minuten staat het op de echte website.</li>
@@ -377,12 +387,107 @@ var EMOJIS=['🎸','🎶','🎤','🥁','🚗','🏎️','🛵','🏍️','🚐'
 var KOPJE_HELP='Het kleine regeltje <b>boven</b> de grote titel.';
 var TITEL_HELP='De grote, bewegende titel van dit blok. Houd hem kort en krachtig.';
 
+/* Zes vaste lettersets — dezelfde id's als op de website. Alleen de gekozen set wordt daar geladen. */
+var FONTS=[
+  {id:'bellen', naam:'Bellen', uitleg:'Zoals nu: ronde ballonletters.', disp:'Rubik Bubbles', post:'Anton', body:'Nunito'},
+  {id:'flower', naam:'Flower power', uitleg:'Dikke, zwierige jaren-70-letters.', disp:'Shrikhand', post:'Oswald', body:'Nunito'},
+  {id:'groovy', naam:'Groovy', uitleg:'Swinging en een beetje psychedelisch.', disp:'Righteous', post:'Archivo Black', body:'Quicksand'},
+  {id:'woodstock', naam:'Woodstock', uitleg:'Stevige festivalposter, rustige leesletter.', disp:'Lilita One', post:'Anton', body:'Lora'},
+  {id:'zomer', naam:'Zachte zomer', uitleg:'Rond, luchtig en zomers.', disp:'Boogaloo', post:'Paytone One', body:'Nunito'},
+  {id:'poster', naam:'Retro poster', uitleg:'Zware letters, als een oude affiche.', disp:'Alfa Slab One', post:'Anton', body:'Nunito'}
+];
+var PICKER_FONTS='https://fonts.googleapis.com/css2?family=Rubik+Bubbles&family=Anton&family=Nunito:ital,wght@0,400;0,700;0,900;1,700&family=Shrikhand&family=Oswald:wght@500;700&family=Righteous&family=Archivo+Black&family=Quicksand:wght@500;700&family=Lilita+One&family=Lora:ital,wght@0,500;0,700;1,500&family=Boogaloo&family=Paytone+One&family=Alfa+Slab+One&display=swap';
+function ensurePickerFonts(){
+  if(document.getElementById('pickerfonts')) return;
+  var link=document.createElement('link');
+  link.id='pickerfonts'; link.rel='stylesheet'; link.href=PICKER_FONTS;
+  document.head.appendChild(link);
+}
+function normLoose(s){ return String(s||'').toLowerCase().replace(/✿/g,'').replace(/['’]/g,'').replace(/\s+/g,' ').trim(); }
+function dateKey(s){
+  var m=normLoose(s).match(/(\d{1,2})\s*(januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)/);
+  return m ? (parseInt(m[1],10)+' '+m[2]) : '';
+}
+function normalizeEdition(e){
+  e=e||{};
+  return {datum:String(e.datum||''),plaats:String(e.plaats||''),adres:String(e.adres||''),tijd:String(e.tijd||''),bijschrift:String(e.bijschrift||'')};
+}
+function chipDuplicatesEdition(text, list){
+  var t=normLoose(text);
+  if(!t||!list||!list.length) return false;
+  var dk=dateKey(t);
+  return list.some(function(e){
+    var d=normLoose(e.datum), p=normLoose(e.plaats), a=normLoose(e.adres);
+    if(p && t===p) return true;
+    if(d && (t===d || t.indexOf(d)>=0)) return true;
+    if(dk && dk===dateKey(d)) return true;
+    if(a && (t===a || (t.length>8 && a.indexOf(t)>=0))) return true;
+    return false;
+  });
+}
+function isDateCard(k, list){
+  if(!list||!list.length) return false;
+  var lab=normLoose(k&&k.label);
+  return lab==='datum'||lab==='tijd'||lab==='locatie'||lab==='plaats'||lab==='waar'||lab==='wanneer';
+}
+function editionFromLegacy(c){
+  var datum='', plaats='', adres='', tijd='', bijschrift='';
+  ((c.praktisch&&c.praktisch.kaarten)||[]).forEach(function(k){
+    var lab=normLoose(k.label);
+    if(lab.indexOf('datum')>=0) datum=[k.waarde, k.onderAlsLabel?'':k.onder].filter(Boolean).join(' ').replace(/\s+/g,' ').trim();
+    else if(lab.indexOf('locatie')>=0 || lab.indexOf('plaats')>=0){ plaats=String(k.waarde||'').trim(); if(!k.onderAlsLabel) adres=String(k.onder||'').trim(); }
+    else if(lab.indexOf('tijd')>=0){ tijd=String(k.waarde||'').trim(); if(k.onder && !k.onderAlsLabel) bijschrift=String(k.onder).trim(); }
+  });
+  var chips=(c.hero&&c.hero.chips)||[];
+  if(!datum) chips.forEach(function(ch){ var raw=String(ch.tekst||'').replace(/^✿\s*/,'').trim(); if(!datum && dateKey(raw)) datum=raw; });
+  if(!plaats) chips.forEach(function(ch){
+    var raw=String(ch.tekst||'').replace(/^✿\s*/,'').trim(), t=normLoose(raw);
+    if(plaats||!t||ch.opvallend||dateKey(t)||/\d:\d/.test(t)||/gratis|entree/.test(t)) return;
+    plaats=raw;
+  });
+  if(!datum && !plaats) return null;
+  return {datum:datum,plaats:plaats,adres:adres,tijd:tijd,bijschrift:bijschrift};
+}
+function migrateContent(c){
+  if(!c||typeof c!=='object') return c;
+  var created=false;
+  if(!Array.isArray(c.edities)){
+    var one=editionFromLegacy(c);
+    c.edities=one?[normalizeEdition(one)]:[];
+    created=!!one;
+  } else c.edities=c.edities.map(normalizeEdition);
+  if(created){
+    if(c.hero&&Array.isArray(c.hero.chips)) c.hero.chips=c.hero.chips.filter(function(ch){ return !chipDuplicatesEdition(ch.tekst,c.edities); });
+    if(c.tickers&&Array.isArray(c.tickers.onder)) c.tickers.onder=c.tickers.onder.filter(function(w){ return !chipDuplicatesEdition(w,c.edities); });
+    if(c.praktisch&&Array.isArray(c.praktisch.kaarten)) c.praktisch.kaarten=c.praktisch.kaarten.filter(function(k){ return !isDateCard(k,c.edities); });
+    if(c.praktisch && c.edities.length && dateKey(c.praktisch.sticker) && dateKey(c.praktisch.sticker)===dateKey(c.edities[0].datum)) c.praktisch.sticker='';
+  }
+  if(!c.lettertype) c.lettertype='bellen';
+  return c;
+}
+function itemLabel(it){
+  if(!it) return '';
+  if(it.datum||it.plaats) return [it.datum,it.plaats].filter(Boolean).join(' · ');
+  return it.titel||it.naam||it.tekst||it.label||'';
+}
+
 var SECTIONS=[
- {id:'hero', title:'Bovenaan: het openingsbeeld', desc:'Het eerste wat bezoekers zien: logo, rollende woorden, datum en knoppen.', where:'.hero', fields:[
+ {id:'edities', title:'Data & plaatsen', desc:'Elke festivaldag apart. Datum en plaats komen vanzelf bovenaan, in de gele balk, bij Praktische info en onderaan.', where:'.chips', fields:[
+   {t:'list',p:'edities',label:'Festivaldagen',help:'Eén kaartje per dag. <b>Datum</b> en <b>plaats</b> zijn nodig. Adres, tijd en de extra regel mag je leeg laten. Met ↑ en ↓ zet je de dagen op volgorde.',itemName:'datum',min:1,maxItems:8,
+     newItem:{datum:'',plaats:'',adres:'',tijd:'',bijschrift:''},whereItem:'[data-cl="chips"] > .chip:nth-child({n})',
+     fields:[
+       {t:'text',k:'datum',label:'Datum',max:32,half:true,placeholder:'17 april 2027'},
+       {t:'text',k:'plaats',label:'Plaats',max:40,half:true,placeholder:'Zevenbergen'},
+       {t:'text',k:'adres',label:'Adres (mag leeg)',max:80,placeholder:'Terrein, straat…'},
+       {t:'text',k:'tijd',label:'Tijd (mag leeg)',max:24,half:true,placeholder:'15:00 – 00:00'},
+       {t:'text',k:'bijschrift',label:'Extra regel (mag leeg)',max:48,half:true,placeholder:'Loop binnen wanneer je wilt'}
+     ]}
+ ]},
+ {id:'hero', title:'Bovenaan: het openingsbeeld', desc:'Logo, rollende woorden en knoppen. De datum en plaats komen uit Data & plaatsen.', where:'.hero', fields:[
    {t:'image',p:'hero.logo',kind:'logo',label:'Logo',help:'Het grote logo midden bovenaan. Het beste is een <b>PNG met doorzichtige achtergrond</b>. De draaiende stralenkrans erachter blijft gewoon staan.',where:'.logolock'},
    {t:'words',p:'hero.woorden',label:'Rollende woorden onder het logo',help:'Deze woorden "knallen" één voor één in beeld. Kies <b>korte woorden</b> (één of twee woorden per regel).',max:16,min:1,maxItems:8,itemName:'woord',where:'.stack'},
    {t:'text',p:'hero.ondertitel',label:'Ondertitel',help:'Het zinnetje onder de rollende woorden.',max:70,where:'[data-c="hero.ondertitel"]'},
-   {t:'list',p:'hero.chips',label:'Info-bolletjes (datum, tijd, plaats…)',help:'De afgeronde labeltjes onder de ondertitel. Zet er <b>"Opvallend"</b> aan om er één koraalrood te maken.',itemName:'bolletje',min:0,maxItems:6,
+   {t:'list',p:'hero.chips',label:'Extra info-bolletjes',help:'Extra labeltjes, zoals "Gratis entree". De data en plaatsen zet je bij <b>Data & plaatsen</b> — die komen hier vanzelf bij. Zet <b>Opvallend</b> aan om een labeltje koraalrood te maken.',itemName:'bolletje',min:0,maxItems:6,
      newItem:{tekst:'Nieuw',opvallend:false},whereItem:'[data-cl="chips"] > :nth-child({n})',
      fields:[{t:'text',k:'tekst',label:'Tekst',max:28},{t:'toggle',k:'opvallend',label:'Opvallend (koraalrood)'}]},
    {t:'link',p:'hero.knop1',label:'Knop 1 (rood)',help:'De opvallende rode knop. Kies waar hij naartoe gaat.',max:30,where:'[data-ck="hero.knop1"]'},
@@ -391,7 +496,7 @@ var SECTIONS=[
  ]},
  {id:'tickers', title:'De rollende tekstbalken', desc:'De twee "lichtkranten" onder het openingsbeeld die blijven doorrollen.', where:'.ticker', fields:[
    {t:'words',p:'tickers.boven',label:'Bovenste balk (bruin)',help:'Deze woorden rollen achter elkaar door. Er komt automatisch een ✿-bloemetje tussen.',max:28,min:1,maxItems:12,itemName:'woord',where:'.ticker'},
-   {t:'words',p:'tickers.onder',label:'Onderste balk (geel)',help:'Rolt de andere kant op. Er komt automatisch een ✦-sterretje tussen.',max:28,min:1,maxItems:12,itemName:'woord',where:'.ticker.alt'}
+   {t:'words',p:'tickers.onder',label:'Onderste balk (geel)',help:'Rolt de andere kant op. Er komt automatisch een ✦-sterretje tussen. De data en plaatsen komen hier vanzelf vooraan; hier zet je de extra woorden, zoals Gratis entree.',max:28,min:0,maxItems:12,itemName:'woord',where:'.ticker.alt'}
  ]},
  {id:'over', title:'Blok "Over het festival"', desc:'De introductie met tekst links en een foto rechts.', where:'#over', fields:[
    {t:'text',p:'over.kopje',label:'Kopje',help:KOPJE_HELP,max:40,where:'[data-c="over.kopje"]'},
@@ -438,11 +543,11 @@ var SECTIONS=[
    {t:'text',p:'eten.afsluiter',label:'Afsluitende zin (dikgedrukt)',max:90,where:'[data-c="eten.afsluiter"]'},
    {t:'image',p:'eten.foto',kind:'photo',label:'Foto',help:'Een <b>liggende foto</b> van de foodtrucks.',where:'[data-ci="eten.foto"]'}
  ]},
- {id:'praktisch', title:'Praktische info', desc:'Datum, tijd, locatie en entree in losse vakjes.', where:'#praktisch', fields:[
+ {id:'praktisch', title:'Praktische info', desc:'De dagen komen uit Data & plaatsen. Hier de overige vakjes, zoals entree.', where:'#praktisch', fields:[
    {t:'text',p:'praktisch.kopje',label:'Kopje',help:KOPJE_HELP,max:40,where:'[data-c="praktisch.kopje"]'},
    {t:'text',p:'praktisch.titel',label:'Titel',help:TITEL_HELP,max:40,where:'[data-c="praktisch.titel"]'},
-   {t:'lines',p:'praktisch.sticker',label:'Ronde sticker linksboven',help:'De draaiende sticker. <b>Enter = nieuwe regel.</b> Twee korte regels, bijvoorbeeld de datum. (Alleen op grotere schermen.)',max:20,where:'[data-cm="praktisch.sticker"]'},
-   {t:'list',p:'praktisch.kaarten',label:'Info-vakjes',help:'Op de computer staan er <b>4 naast elkaar</b>.',itemName:'vakje',min:1,maxItems:8,
+   {t:'lines',p:'praktisch.sticker',label:'Ronde sticker linksboven',help:'Laat leeg: dan komen de data hier automatisch. Wil je zelf een tekst? Typ die, met <b>Enter</b> voor een nieuwe regel. (Alleen op grotere schermen.)',max:24,where:'[data-cm="praktisch.sticker"]'},
+   {t:'list',p:'praktisch.kaarten',label:'Overige info-vakjes',help:'De dagen en plaatsen staan bij <b>Data & plaatsen</b> en komen hier vanzelf als vakjes. Hier alleen de rest, zoals entree.',itemName:'vakje',min:0,maxItems:8,
      newItem:{label:'Nieuw',waarde:'Waarde',onder:'',onderAlsLabel:false},whereItem:'[data-cl="kaarten"] > :nth-child({n})',
      fields:[{t:'text',k:'label',label:'Klein kopje (bv. "Datum")',max:16},{t:'text',k:'waarde',label:'Grote tekst',max:20},
              {t:'text',k:'onder',label:'Kleine tekst eronder (mag leeg)',max:40},{t:'toggle',k:'onderAlsLabel',label:'Kleine tekst als geel labeltje tonen'}]}
@@ -455,7 +560,7 @@ var SECTIONS=[
  ]},
  {id:'footer', title:'Onderaan: contactgegevens', desc:'De donkere balk helemaal onderaan de pagina.', where:'footer', fields:[
    {t:'text',p:'footer.omschrijving',label:'Korte omschrijving',max:90,where:'[data-c="footer.omschrijving"]'},
-   {t:'text',p:'footer.adres',label:'Adres',max:90,where:'[data-c="footer.adres"]'},
+   {t:'text',p:'footer.adres',label:'Extra adresregel (mag leeg)',help:'De dagen, plaatsen en adressen komen vanzelf uit Data & plaatsen. Dit vakje is alleen een extra regel eronder.',max:90,where:'[data-c="footer.adres"]'},
    {t:'text',p:'footer.kopOrganisatie',label:'Kopje boven de organisatie',max:30,where:'[data-c="footer.kopOrganisatie"]'},
    {t:'text',p:'footer.organisatie',label:'Naam organisatie',max:40,where:'[data-c="footer.organisatie"]'},
    {t:'email',p:'footer.email',label:'E-mailadres',help:'Bezoekers kunnen hierop klikken om je te mailen. Laat leeg om te verbergen.',where:'[data-ce="footer.email"]'},
@@ -474,7 +579,10 @@ var SECTIONS=[
    {t:'text',p:'menu.praktisch',label:'Menu-knop 5',max:16,where:'[data-c="menu.praktisch"]'},
    {t:'text',p:'menu.meedoen',label:'Menu-knop 6',max:16,where:'[data-c="menu.meedoen"]'},
    {t:'text',p:'algemeen.tabbladtitel',label:'Titel in het tabblad en in Google',help:'Zie je niet op de pagina zelf, maar wel bovenin het tabblad van je browser en als titel in Google.',max:60},
-   {t:'area',p:'algemeen.beschrijving',label:'Beschrijving voor Google',help:'Het korte stukje tekst dat Google onder de titel laat zien. Eén of twee zinnen.',max:160,rows:3}
+   {t:'area',p:'algemeen.beschrijving',label:'Beschrijving voor Google',help:'Het korte stukje tekst dat Google onder de titel laat zien. Eén of twee zinnen. Noem je de datum hier zelf, pas hem dan ook aan als een datum wijzigt. Staat de datum er niet in, dan vult de website de data er zelf bij.',max:180,rows:3}
+ ]},
+ {id:'lettertype', title:'Lettertype', desc:'Kies een set letters. De kleuren en de vorm blijven hetzelfde.', where:'.hero', fields:[
+   {t:'fonts',p:'lettertype',label:'Letterset',help:'Klik op een set. In het voorbeeld zie je het meteen. Op de website wordt alleen de gekozen set geladen.'}
  ]}
 ];
 
@@ -584,8 +692,33 @@ function renderField(f){
   } else if(f.t==='list'){
     w=fieldShell(f,'<div class="items"></div><button type="button" class="btn small addbtn">＋ Nog een '+esc(f.itemName)+' toevoegen</button>');
     renderList(w,f);
+  } else if(f.t==='fonts'){
+    w=fieldShell(f,'<div class="fontgrid" role="radiogroup" aria-label="'+esc(f.label)+'"></div>');
+    renderFonts(w,f);
   }
   return w;
+}
+function renderFonts(w,f){
+  ensurePickerFonts();
+  var box=w.querySelector('.fontgrid'); if(!box) return;
+  var cur=getP(draft,f.p)||'bellen';
+  box.textContent='';
+  FONTS.forEach(function(ft){
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='fontcard'+(ft.id===cur?' on':'');
+    b.setAttribute('aria-pressed', ft.id===cur ? 'true' : 'false');
+    var fd=document.createElement('div'); fd.className='fd'; fd.style.fontFamily="'"+ft.disp+"',system-ui,sans-serif"; fd.textContent='Festival';
+    var fp=document.createElement('div'); fp.className='fp'; fp.style.fontFamily="'"+ft.post+"',Impact,sans-serif"; fp.textContent='17 april';
+    var fb=document.createElement('div'); fb.className='fb'; fb.style.fontFamily="'"+ft.body+"',system-ui,sans-serif"; fb.textContent='Waar muziek en mensen samenkomen.';
+    var fn=document.createElement('div'); fn.className='fn'; fn.textContent=ft.naam+(ft.id===cur?' · gekozen':'')+' — '+ft.uitleg;
+    b.appendChild(fd); b.appendChild(fp); b.appendChild(fb); b.appendChild(fn);
+    b.addEventListener('click',function(){
+      setP(draft,f.p,ft.id); touched(); markChanged(w,f); renderFonts(w,f);
+      if(f.where) highlight(f.where,true);
+    });
+    box.appendChild(b);
+  });
 }
 function bindInput(w,f,read){
   var el=w.querySelector('input,textarea');
@@ -716,14 +849,22 @@ function renderList(w,f){
   if(!arr.length) box.innerHTML='<p class="fhelp">Er staat nu niets. Klik op "Nog een '+esc(f.itemName)+' toevoegen".</p>';
   arr.forEach(function(it,i){
     var card=document.createElement('div'); card.className='item';
-    var name=it.titel||it.naam||it.tekst||it.label||'';
-    card.innerHTML='<div class="itemhead"><b>'+esc(f.itemName.charAt(0).toUpperCase()+f.itemName.slice(1))+' '+(i+1)+(name?' · <span style="font-weight:600">'+esc(name)+'</span>':'')+'</b>'+
+    var name=itemLabel(it);
+    card.innerHTML='<div class="itemhead"><b>'+esc(f.itemName.charAt(0).toUpperCase()+f.itemName.slice(1))+' '+(i+1)+' · <span class="itemname">'+esc(name)+'</span></b>'+
       (f.whereItem?'<button type="button" class="eye" data-where="'+esc(f.whereItem.replace('{n}',i+1))+'">👁</button>':'')+
       '<button type="button" class="iconbtn up" title="Omhoog"'+(i===0?' disabled':'')+'>↑</button>'+
       '<button type="button" class="iconbtn down" title="Omlaag"'+(i===arr.length-1?' disabled':'')+'>↓</button>'+
       '<button type="button" class="iconbtn danger del" title="Verwijderen"'+(arr.length<=(f.min||0)?' disabled':'')+'>🗑</button></div>';
-    var grid=document.createElement('div');
-    f.fields.forEach(function(sf){ grid.appendChild(subField(f,i,sf,w,card)); });
+    var grid=document.createElement('div'), fi=0;
+    while(fi<f.fields.length){
+      var sf=f.fields[fi], nxt=f.fields[fi+1];
+      if(sf.half && nxt && nxt.half){
+        var row=document.createElement('div'); row.className='row2';
+        row.appendChild(subField(f,i,sf,w,card));
+        row.appendChild(subField(f,i,nxt,w,card));
+        grid.appendChild(row); fi+=2;
+      } else { grid.appendChild(subField(f,i,sf,w,card)); fi++; }
+    }
     card.appendChild(grid);
     card.querySelector('.up').onclick=function(){ move(f,i,-1); renderList(w,f); markChanged(w,f); };
     card.querySelector('.down').onclick=function(){ move(f,i,1); renderList(w,f); markChanged(w,f); };
@@ -749,11 +890,12 @@ function subField(f,i,sf,w,card){
   function set(nv){ setP(draft,path,nv); touched(); markChanged(w,f); }
   var lab='<div class="flabel"><span class="grow">'+esc(sf.label)+'</span></div>';
   if(sf.t==='text'||sf.t==='url'){
-    d.innerHTML=lab+'<input type="text" value="'+esc(v)+'"'+(sf.t==='url'?' placeholder="https://"':'')+'>'+counterHtml(v,sf.max);
+    var ph=sf.t==='url'?' placeholder="https://"':(sf.placeholder?' placeholder="'+esc(sf.placeholder)+'"':'');
+    d.innerHTML=lab+'<input type="text" value="'+esc(v)+'"'+ph+'>'+counterHtml(v,sf.max);
     var inp=d.querySelector('input');
     inp.addEventListener('input',function(){
       set(inp.value); var c=d.querySelector('.counter'); if(c) c.outerHTML=counterHtml(inp.value,sf.max);
-      if(sf.k==='titel'||sf.k==='naam'){ var s=card.querySelector('.itemhead b span'); if(s) s.textContent=inp.value; }
+      var nm=card.querySelector('.itemname'); if(nm) nm.textContent=itemLabel((getP(draft,f.p)||[])[i]);
     });
     inp.addEventListener('focus',function(){ if(where) highlight(where,true); });
   } else if(sf.t==='area'){
@@ -918,8 +1060,10 @@ function boot(){
   if(mob){ device='phone'; $$('.seg button').forEach(function(x){ x.classList.toggle('on',x.dataset.dev==='phone'); }); }
   $$('.dsk').forEach(function(e){ e.hidden=mob; }); $$('.mob').forEach(function(e){ e.hidden=!mob; });
   loadContent().then(function(c){
+    migrateContent(c);
     base=c; draft=clone(c);
     var saved=null; try{ saved=JSON.parse(localStorage.getItem(LS_DRAFT)||'null'); }catch(e){}
+    if(saved&&saved.draft) migrateContent(saved.draft);
     return (saved&&saved.draft?loadPendingUrls(saved.draft):Promise.resolve()).then(function(){
       if(saved && saved.draft && !same(stripMeta(saved.draft),stripMeta(base))){
         offerDraft(saved);
@@ -964,7 +1108,13 @@ function problems(){
     if(f.t==='email' && v && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v)) out.push({s:s,f:f,msg:'Het e-mailadres onderaan lijkt niet te kloppen.'});
     if(f.t==='link' && v && v.tekst && !/^#/.test(v.link||'') && !/^(https?:\/\/[^\s.]+\.[^\s]+|mailto:\S+@\S+|[^@\s]+@[^@\s]+\.[a-z]{2,}|www\.\S+\.\S+)$/i.test(v.link||''))
       out.push({s:s,f:f,msg:'De knop "'+v.tekst+'" in '+s.title+' heeft geen geldig webadres.'});
-    if(f.t==='words' && !(v||[]).some(function(x){return String(x).trim();})) out.push({s:s,f:f,msg:'"'+f.label+'" heeft geen woorden.'});
+    if(f.t==='words' && f.min!==0 && !(v||[]).some(function(x){return String(x).trim();})) out.push({s:s,f:f,msg:'"'+f.label+'" heeft geen woorden.'});
+    if(f.t==='list' && f.p==='edities') (v||[]).forEach(function(e,i){
+      if(!String((e&&e.datum)||'').trim() || !String((e&&e.plaats)||'').trim())
+        out.push({s:s,f:f,msg:'Datum '+(i+1)+' in Data & plaatsen heeft een datum én een plaats nodig. Adres en tijd mogen leeg.'});
+    });
+    if(f.t==='fonts' && v && !FONTS.some(function(ft){ return ft.id===v; }))
+      out.push({s:s,f:f,msg:'Kies een lettertype uit de lijst.'});
     if(f.t==='list' && f.p==='footer.links') (v||[]).forEach(function(l,i){
       if(l.tekst && !/^https?:\/\/\S+\.\S+/i.test(l.url||'')) out.push({s:s,f:f,msg:'Link '+(i+1)+' onderaan ("'+l.tekst+'") moet beginnen met https://'}); });
     if(f.t==='image' && v && pendingId(v.src) && !objUrls[pendingId(v.src)]) out.push({s:s,f:f,msg:'Een nieuwe foto bij "'+f.label+'" in '+s.title+' is niet meer beschikbaar. Kies hem opnieuw.'});
@@ -1095,7 +1245,9 @@ $('#helpBtn').onclick=function(){
     '<h3>Hoe pas ik iets aan?</h3><p>Klik op een onderdeel (bijvoorbeeld "Line-up") om het open te klappen en typ in de vakjes. In het voorbeeld zie je meteen het resultaat.</p>'+
     '<h3>Waar staat dit op de pagina?</h3><p>Klik op <b>👁 Waar staat dit?</b>. Het voorbeeld springt erheen en het stukje knippert even.</p>'+
     '<h3>Een foto vervangen</h3><p>Klik op <b>📷 Andere foto kiezen</b>. Het CMS maakt de foto zelf kleiner, zodat de website snel blijft. Liggende foto\'s werken het best.</p>'+
-    '<h3>Iets toevoegen of weghalen</h3><p>Onder lijsten (kaartjes, bands, links) staat <b>＋ Nog een … toevoegen</b>. Met <b>↑ ↓</b> verschuif je iets, met <b>🗑</b> haal je het weg. Per ongeluk verwijderd? Klik direct op <b>Ongedaan maken</b>.</p>'+
+    '<h3>Een datum toevoegen</h3><p>Open <b>Data & plaatsen</b>. Elke dag heeft een datum en een plaats; adres en tijd mogen leeg. Met <b>＋ Nog een datum toevoegen</b> komt er een dag bij, met ↑ ↓ zet je ze op volgorde. Ze komen vanzelf bovenaan, in de gele balk, bij Praktische info en onderaan de pagina.</p>'+
+    '<h3>Het lettertype</h3><p>Onderaan bij <b>Lettertype</b> kies je een van de sets. De kleuren blijven hetzelfde. In het voorbeeld zie je het meteen.</p>'+
+    '<h3>Iets toevoegen of weghalen</h3><p>Onder lijsten (dagen, kaartjes, bands, links) staat <b>＋ Nog een … toevoegen</b>. Met <b>↑ ↓</b> verschuif je iets, met <b>🗑</b> haal je het weg. Per ongeluk verwijderd? Klik direct op <b>Ongedaan maken</b>.</p>'+
     '<h3>Publiceren</h3><p>Pas als je op <b>🚀 Publiceren</b> klikt, komt het op de echte website (na 1 à 2 minuten). Tot die tijd ziet niemand anders je wijzigingen.</p>'+
     '<h3>Fout gemaakt?</h3><p>Bij een gewijzigd veld staat <b>↺ herstel</b>: dat zet dat ene veld terug. Met <b>↺ Wijzigingen weggooien</b> bovenaan begin je helemaal opnieuw vanaf wat nu online staat.</p>'+
     '<h3>Waar wordt mijn werk bewaard?</h3><p>Tot je publiceert, op <b>dit apparaat</b>. Begin je op je laptop, dan zie je die wijzigingen niet op je telefoon. Publiceer dus op het apparaat waar je bent begonnen.</p>'+

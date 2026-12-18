@@ -1,11 +1,35 @@
 {
-  "_versie": 1,
-  "_bijgewerkt": "",
+  "_versie": 2,
+  "_bijgewerkt": "2026-12-07T12:00:00.000Z",
   "_door": "",
+  "lettertype": "bellen",
+  "edities": [
+    {
+      "datum": "17 april 2027",
+      "plaats": "Zevenbergen",
+      "adres": "Oude Suikerfabriek · Blokweg (Moerdijk)",
+      "tijd": "15:00 – 00:00",
+      "bijschrift": "Loop binnen wanneer je wilt"
+    },
+    {
+      "datum": "1 mei 2027",
+      "plaats": "St. Willebrord / Rucphen",
+      "adres": "",
+      "tijd": "",
+      "bijschrift": ""
+    },
+    {
+      "datum": "29 mei 2027",
+      "plaats": "Ridderkerk",
+      "adres": "",
+      "tijd": "",
+      "bijschrift": ""
+    }
+  ],
   "algemeen": {
     "naam": "Festival op Wielen",
-    "tabbladtitel": "Festival op Wielen — concept",
-    "beschrijving": "Conceptpresentatie"
+    "tabbladtitel": "Festival op Wielen — 17 april, 1 mei & 29 mei",
+    "beschrijving": "Festival op Wielen 2027: 17 april in Zevenbergen, 1 mei in St. Willebrord / Rucphen en 29 mei in Ridderkerk."
   },
   "menu": {
     "over": "Het festival",
@@ -20,9 +44,6 @@
     "woorden": ["Live bands", "Foodtrucks", "Oldtimers", "Festivalmarkt"],
     "ondertitel": "Waar muziek, mensen en het moment samenkomen.",
     "chips": [
-      { "tekst": "✿ Zaterdag 17 april ’27", "opvallend": false },
-      { "tekst": "15:00 – 00:00", "opvallend": false },
-      { "tekst": "Zevenbergen", "opvallend": false },
       { "tekst": "Gratis entree", "opvallend": true }
     ],
     "knop1": { "tekst": "Kom met je oldtimer →", "link": "#meedoen" },
@@ -31,7 +52,7 @@
   },
   "tickers": {
     "boven": ["Live bands", "Oldtimers", "Foodtrucks", "Festivalmarkt", "Retro campers", "Gratis entree"],
-    "onder": ["Zaterdag 17 april ’27", "Zevenbergen", "Gratis entree", "Oude Suikerfabriek"]
+    "onder": ["Gratis entree"]
   },
   "over": {
     "kopje": "Back to the 60s & 70s",
@@ -90,11 +111,8 @@
   "praktisch": {
     "kopje": "Praktisch",
     "titel": "Waar & wanneer",
-    "sticker": "Za 17\napril",
+    "sticker": "",
     "kaarten": [
-      { "label": "Datum", "waarde": "Za 17 april", "onder": "2027", "onderAlsLabel": false },
-      { "label": "Tijd", "waarde": "15:00–00:00", "onder": "Loop binnen wanneer je wilt", "onderAlsLabel": false },
-      { "label": "Locatie", "waarde": "Zevenbergen", "onder": "Oude Suikerfabriek · Blokweg", "onderAlsLabel": false },
       { "label": "Entree", "waarde": "Gratis", "onder": "Ook de kids", "onderAlsLabel": true }
     ]
   },
@@ -106,7 +124,7 @@
   },
   "footer": {
     "omschrijving": "Een dag waar auto's, muziek en gezelligheid samenkomen.",
-    "adres": "Oude Suikerfabriek · Blokweg · Zevenbergen (Moerdijk)",
+    "adres": "",
     "kopOrganisatie": "Organisatie",
     "organisatie": "Nezz Events",
     "email": "nezzevents@gmail.com",

@@ -85,8 +85,11 @@ address revokes it immediately (existing sessions included).
 | `fow` | `FOW_EMAILS` | `concept/fow/content.json` only | `concept/fow/content.json` and **new** photos `concept/fow/img/u/<name>.jpg\|png` |
 
 `fow` editors cannot overwrite existing files, touch the page code, the band data
-or the booking pipeline. A `content.json` that is not valid JSON (or lacks `hero`)
-is refused, so a publish can never break the festival page.
+or the booking pipeline. A `content.json` that is not valid JSON, lacks `hero`,
+or has a malformed `edities` list (the festival dates) or `lettertype` (a curated
+font id) is refused, so a publish can never break the festival page. Extra keys
+are allowed. The check only takes effect after this Worker is deployed; an older
+Worker still accepts any JSON object that has `hero`.
 
 The festival CMS lives at `/concept/fow/beheer/` and keeps its own session
 (`fow_session`), separate from the band CMS.
