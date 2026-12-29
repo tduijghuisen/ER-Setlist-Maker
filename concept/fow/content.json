@@ -1,6 +1,6 @@
 {
   "_versie": 1,
-  "_bijgewerkt": "2026-12-29T13:25:34.115Z",
+  "_bijgewerkt": "2026-12-29T13:29:59.042Z",
   "_door": "nezzevents@gmail.com",
   "algemeen": {
     "naam": "Festival op Wielen",
@@ -54,8 +54,8 @@
       "link": "#meedoen"
     },
     "knop2": {
-      "tekst": "Bekijk de line-up",
-      "link": "#lineup"
+      "tekst": "BOEK EEN STAND OP DE MARKT →",
+      "link": "https://www.ibizamarket.nl"
     },
     "sticker": "sixties \nseventies\neighties"
   },
