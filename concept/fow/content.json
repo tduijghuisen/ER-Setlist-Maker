@@ -1,6 +1,6 @@
 {
   "_versie": 1,
-  "_bijgewerkt": "2026-12-29T12:41:54.115Z",
+  "_bijgewerkt": "2026-12-29T13:01:46.298Z",
   "_door": "nezzevents@gmail.com",
   "algemeen": {
     "naam": "Festival op Wielen",
@@ -203,54 +203,54 @@
     }
   },
   "praktisch": {
-    "kopje": "Praktisch",
+    "kopje": "",
     "titel": "Waar & wanneer",
-    "sticker": "Za 17\napril",
+    "sticker": "",
     "kaarten": [
       {
-        "label": "Datum",
-        "waarde": "Za 17 april",
-        "onder": "2027",
+        "label": "zevenbergen",
+        "waarde": "17 april ‘27",
+        "onder": "KRISTALLAAN",
         "onderAlsLabel": false
       },
       {
-        "label": "Tijd",
-        "waarde": "15:00–00:00",
-        "onder": "Loop binnen wanneer je wilt",
+        "label": "Sint Willebrord",
+        "waarde": "1 MEI ‘27",
+        "onder": "PROCESSIEPARK",
         "onderAlsLabel": false
       },
       {
-        "label": "Locatie",
-        "waarde": "Zevenbergen",
-        "onder": "Oude Suikerfabriek · Blokweg",
+        "label": "RIDDERKERK",
+        "waarde": "29 MEI ‘27",
+        "onder": "VV RIJSOORD",
         "onderAlsLabel": false
       },
       {
-        "label": "Entree",
+        "label": "ENTREE",
         "waarde": "Gratis",
-        "onder": "Ook de kids",
+        "onder": "15:00 - 22:00",
         "onderAlsLabel": true
       }
     ]
   },
   "meedoen": {
     "titel": "Kom je met je oldtimer?",
-    "tekst": "Auto, motor of brommer — meld 'm aan en zet 'm zaterdag tussen de klassiekers. Deelname is gratis, plek is beperkt.",
+    "tekst": "Heb jij een mooie oldtimer of motor van vóór 1987? Dan mag jouw trots natuurlijk niet ontbreken op Festival op Wielen! Deelname is gratis, maar meld je wel op tijd aan, want vol is vol!",
     "knop1": {
       "tekst": "Meld je voertuig aan",
       "link": "#contact"
     },
     "knop2": {
-      "tekst": "Standhouder worden",
+      "tekst": "",
       "link": "#contact"
     }
   },
   "footer": {
-    "omschrijving": "Een dag waar auto's, muziek en gezelligheid samenkomen.",
-    "adres": "Oude Suikerfabriek · Blokweg · Zevenbergen (Moerdijk)",
+    "omschrijving": "",
+    "adres": "STADIONSTRAAT 11C11 BREDA",
     "kopOrganisatie": "Organisatie",
     "organisatie": "Nezz Events",
-    "email": "nezzevents@gmail.com",
+    "email": "festivalopwielen@gmail.com",
     "telefoon": "06 11 95 68 85",
     "kopVolgen": "Volg het festival",
     "links": [
@@ -259,8 +259,8 @@
         "url": "https://www.facebook.com/festivalopwielen/"
       },
       {
-        "tekst": "festivalopwielen.nl",
-        "url": "https://www.festivalopwielen.nl"
+        "tekst": "Instagram",
+        "url": "https://instagram.com/festivalopwielen"
       }
     ]
   }
