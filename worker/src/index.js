@@ -118,6 +118,32 @@ function roleOf(email, env) {
 }
 const FOW_CONTENT = "concept/fow/content.json";
 const FOW_UPLOAD = /^concept\/fow\/img\/u\/[a-z0-9][a-z0-9-]{0,80}\.(jpg|png)$/;
+/* Refuse a publish that would break the festival page. Extra keys are allowed
+   so a newer CMS can add a field without a Worker deploy. `edities` (the date
+   list) and `lettertype` (a curated font id) are checked when present. */
+function validateFowContent(text) {
+  const editionKeys = ["datum", "plaats", "adres", "tijd", "bijschrift"];
+  let c;
+  try { c = JSON.parse(text); }
+  catch (e) { return "invalid content.json"; }
+  if (!c || typeof c !== "object" || Array.isArray(c) || !c.hero || typeof c.hero !== "object") {
+    return "invalid content.json";
+  }
+  if (c.edities != null) {
+    if (!Array.isArray(c.edities) || c.edities.length > 12) return "invalid content.json: edities";
+    for (const e of c.edities) {
+      if (!e || typeof e !== "object" || Array.isArray(e)) return "invalid content.json: edities";
+      for (const k of editionKeys) {
+        if (e[k] == null) continue;
+        if (typeof e[k] !== "string" || e[k].length > 160) return "invalid content.json: edities";
+      }
+    }
+  }
+  if (c.lettertype != null && (typeof c.lettertype !== "string" || !/^[a-z][a-z0-9-]{0,31}$/.test(c.lettertype))) {
+    return "invalid content.json: lettertype";
+  }
+  return "";
+}
 function cleanPath(p) {
   return typeof p === "string" && /^[\w\-./]+$/.test(p) && !p.includes("..") && !p.startsWith("/");
 }
@@ -367,12 +393,11 @@ export default {
         }
         // The festival page reads this file directly: refuse anything that would break it.
         if (f.path === FOW_CONTENT) {
-          try {
-            const c = JSON.parse(ghDecode(f.base64));
-            if (!c || typeof c !== "object" || !c.hero) throw new Error("shape");
-          } catch (e) {
-            return json({ ok: false, error: "invalid content.json" }, 400, origin);
-          }
+          let raw = "";
+          try { raw = ghDecode(f.base64); }
+          catch (e) { return json({ ok: false, error: "invalid content.json" }, 400, origin); }
+          const why = validateFowContent(raw);
+          if (why) return json({ ok: false, error: why }, 400, origin);
         }
       }
       const message = (body.message || "CMS update") + "\n\nby " + s.email;

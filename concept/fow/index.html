@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
-<title>Festival op Wielen — concept</title>
-<meta name="description" content="Conceptpresentatie" />
+<title>Festival op Wielen — 17 april, 1 mei &amp; 29 mei</title>
+<meta name="description" content="Festival op Wielen 2027: 17 april in Zevenbergen, 1 mei in St. Willebrord / Rucphen en 29 mei in Ridderkerk." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&family=Anton&family=Nunito:ital,wght@0,400;0,700;0,900;1,700&display=swap" rel="stylesheet">
+<link id="webfonts" href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&family=Anton&family=Nunito:ital,wght@0,400;0,700;0,900;1,700&display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#FDF2DF; --cream-2:#FFF9EC; --peach:#FFDDBB;
@@ -155,10 +155,11 @@ h2.sec + .ptxt > p:first-child{margin-top:0}
 .hero-lead{max-width:660px;margin:14px auto 0;font-size:clamp(16px,1.9vw,19px);font-weight:800;
   color:#FFF6E4;text-shadow:0 2px 4px rgba(51,32,15,.8),0 0 26px rgba(51,32,15,.55)}
 .chips{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin:24px 0 26px}
-.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,249,236,.94);
-  border:3px solid var(--brown);border-radius:99px;padding:9px 18px;
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:rgba(255,249,236,.94);
+  border:3px solid var(--brown);border-radius:99px;padding:9px 18px;max-width:100%;min-width:0;
   font-family:var(--f-post);text-transform:uppercase;letter-spacing:.05em;font-size:15px;
-  color:var(--brown);box-shadow:4px 5px 0 rgba(51,32,15,.34);backdrop-filter:blur(3px)}
+  color:var(--brown);box-shadow:4px 5px 0 rgba(51,32,15,.34);backdrop-filter:blur(3px);
+  white-space:normal;text-align:center}
 .chip.hot{background:var(--coral);color:#fff}
 /* flyer-woorden: één voor één het beeld in knallen, doorlopend */
 .stack{position:relative;list-style:none;margin:24px 0 4px;padding:0;
@@ -265,8 +266,9 @@ h2.sec + .ptxt > p:first-child{margin-top:0}
 @media(max-width:480px){.info{grid-template-columns:1fr}}
 .info .card{text-align:center;padding:22px 16px}
 .info .k{font-family:var(--f-post);text-transform:uppercase;font-size:13px;letter-spacing:.1em;
-  color:var(--rust);margin-bottom:6px}
-.info .v{font-family:var(--f-disp);font-size:23px;line-height:1.15;color:var(--coral-2)}
+  color:var(--rust);margin-bottom:6px;overflow-wrap:anywhere}
+.info .k.long{letter-spacing:.02em;font-size:12px}
+.info .v{font-family:var(--f-disp);font-size:23px;line-height:1.15;color:var(--coral-2);overflow-wrap:anywhere}
 .info .v small{display:block;font-family:var(--f-body);font-size:14px;font-weight:700;color:var(--brown);margin-top:4px}
 
 /* ---------- cta band ---------- */
@@ -335,6 +337,7 @@ h2.sec:hover .ch{animation:wiggle .55s ease both;animation-delay:calc(var(--i) *
 .sticker b{position:relative;font-family:var(--f-post);text-transform:uppercase;
   font-size:15px;line-height:1.05;letter-spacing:.04em;color:var(--brown);
   max-width:78%;transform:rotate(-8deg)}
+.sticker b.dense{font-size:11px;letter-spacing:0;line-height:1.15;max-width:86%}
 .sticker.spin svg{animation:spin 26s linear infinite;transform-origin:50% 50%}
 .sticker.pulse{animation:stpulse 3.4s ease-in-out infinite}
 @keyframes stpulse{0%,100%{transform:rotate(-11deg) scale(1)}50%{transform:rotate(-11deg) scale(1.07)}}
@@ -454,9 +457,9 @@ body.locked{overflow:hidden}
     <p class="hero-lead" data-c="hero.ondertitel">Waar muziek, mensen en het moment samenkomen.</p>
 
     <div class="chips" data-cl="chips">
-      <span class="chip">✿ Zaterdag 17 april ’27</span>
-      <span class="chip">15:00 – 00:00</span>
-      <span class="chip">Zevenbergen</span>
+      <span class="chip">✿ 17 april 2027 · Zevenbergen</span>
+      <span class="chip">✿ 1 mei 2027 · St. Willebrord / Rucphen</span>
+      <span class="chip">✿ 29 mei 2027 · Ridderkerk</span>
       <span class="chip hot">Gratis entree</span>
     </div>
 
@@ -593,15 +596,15 @@ body.locked{overflow:hidden}
 <section id="praktisch">
   <div class="boltwrap" aria-hidden="true"><svg class="bolt2 r" viewBox="0 0 60 120"><defs><pattern id="ht2" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="#F6C445"/></pattern></defs><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="#B4552B"/><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="url(#ht2)" opacity=".85"/></svg><svg class="bolt2 l" viewBox="0 0 60 120"><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="#EF8A2E" opacity=".75"/><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="url(#ht2)" opacity=".7"/></svg></div>
   <div class="wrap">
-    <span class="sticker spin hide-sm" style="left:5vw;top:14px;transform:rotate(9deg)" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50.00,0.00 55.62,10.90 64.09,2.03 66.41,14.07 77.03,7.94 75.87,20.15 87.79,17.26 83.23,28.64 95.48,29.23 87.90,38.87 99.49,42.88 89.50,50.00 99.49,57.12 87.90,61.13 95.48,70.77 83.23,71.36 87.79,82.74 75.87,79.85 77.03,92.06 66.41,85.93 64.09,97.97 55.62,89.10 50.00,100.00 44.38,89.10 35.91,97.97 33.59,85.93 22.97,92.06 24.13,79.85 12.21,82.74 16.77,71.36 4.52,70.77 12.10,61.13 0.51,57.12 10.50,50.00 0.51,42.88 12.10,38.87 4.52,29.23 16.77,28.64 12.21,17.26 24.13,20.15 22.97,7.94 33.59,14.07 35.91,2.03 44.38,10.90" fill="#EE7B62"/><circle cx="50" cy="50" r="33" fill="none" stroke="#FFF9EC" stroke-width="2.5" stroke-dasharray="4 3"/></svg><b data-cm="praktisch.sticker">Za 17<br>april</b></span>
+    <span class="sticker spin hide-sm" style="left:5vw;top:14px;transform:rotate(9deg)" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50.00,0.00 55.62,10.90 64.09,2.03 66.41,14.07 77.03,7.94 75.87,20.15 87.79,17.26 83.23,28.64 95.48,29.23 87.90,38.87 99.49,42.88 89.50,50.00 99.49,57.12 87.90,61.13 95.48,70.77 83.23,71.36 87.79,82.74 75.87,79.85 77.03,92.06 66.41,85.93 64.09,97.97 55.62,89.10 50.00,100.00 44.38,89.10 35.91,97.97 33.59,85.93 22.97,92.06 24.13,79.85 12.21,82.74 16.77,71.36 4.52,70.77 12.10,61.13 0.51,57.12 10.50,50.00 0.51,42.88 12.10,38.87 4.52,29.23 16.77,28.64 12.21,17.26 24.13,20.15 22.97,7.94 33.59,14.07 35.91,2.03 44.38,10.90" fill="#EE7B62"/><circle cx="50" cy="50" r="33" fill="none" stroke="#FFF9EC" stroke-width="2.5" stroke-dasharray="4 3"/></svg><b class="dense" data-cm="praktisch.sticker">17 apr<br>1 mei<br>29 mei</b></span>
     <div class="center rv" style="margin-bottom:32px">
       <p class="eyebrow" data-c="praktisch.kopje">Praktisch</p>
       <h2 class="sec" data-c="praktisch.titel">Waar &amp; wanneer</h2>
     </div>
     <div class="info rv" data-cl="kaarten">
-      <div class="card"><div class="k">Datum</div><div class="v">Za 17 april<small>2027</small></div></div>
-      <div class="card"><div class="k">Tijd</div><div class="v">15:00–00:00<small>Loop binnen wanneer je wilt</small></div></div>
-      <div class="card"><div class="k">Locatie</div><div class="v">Zevenbergen<small>Oude Suikerfabriek · Blokweg</small></div></div>
+      <div class="card"><div class="k">Zevenbergen</div><div class="v">17 april 2027<small>15:00 – 00:00</small><small>Oude Suikerfabriek · Blokweg (Moerdijk)</small><small>Loop binnen wanneer je wilt</small></div></div>
+      <div class="card"><div class="k long">St. Willebrord / Rucphen</div><div class="v">1 mei 2027</div></div>
+      <div class="card"><div class="k">Ridderkerk</div><div class="v">29 mei 2027</div></div>
       <div class="card"><div class="k">Entree</div><div class="v">Gratis<small><span class="badge">Ook de kids</span></small></div></div>
     </div>
   </div>
@@ -626,7 +629,7 @@ body.locked{overflow:hidden}
       <div>
         <h4 data-c="algemeen.naam">Festival op Wielen</h4>
         <p style="margin:0"><span data-c="footer.omschrijving">Een dag waar auto's, muziek en gezelligheid samenkomen.</span><br>
-        <span data-c="footer.adres">Oude Suikerfabriek · Blokweg · Zevenbergen (Moerdijk)</span></p>
+        <span data-c="footer.adres">17 april 2027 · Zevenbergen — Oude Suikerfabriek · Blokweg (Moerdijk)<br>1 mei 2027 · St. Willebrord / Rucphen<br>29 mei 2027 · Ridderkerk</span></p>
       </div>
       <div>
         <h4 data-c="footer.kopOrganisatie">Organisatie</h4>
@@ -705,6 +708,160 @@ body.locked{overflow:hidden}
   var BADGE={geel:'',koraal:'coral',groen:'sage',creme:'cream'};
   function badge(text,kleur){ var b=mk('span','badge'+(BADGE[kleur]?' '+BADGE[kleur]:''),text); return b; }
 
+  /* Zes vaste lettersets. De pagina laadt alleen de set die gekozen is. */
+  var FONTS=[
+    {id:'bellen', disp:'Rubik Bubbles', post:'Anton', body:'Nunito',
+      href:'https://fonts.googleapis.com/css2?family=Rubik+Bubbles&family=Anton&family=Nunito:ital,wght@0,400;0,700;0,900;1,700&display=swap'},
+    {id:'flower', disp:'Shrikhand', post:'Oswald', body:'Nunito',
+      href:'https://fonts.googleapis.com/css2?family=Shrikhand&family=Oswald:wght@500;700&family=Nunito:ital,wght@0,400;0,700;0,900;1,700&display=swap'},
+    {id:'groovy', disp:'Righteous', post:'Archivo Black', body:'Quicksand',
+      href:'https://fonts.googleapis.com/css2?family=Righteous&family=Archivo+Black&family=Quicksand:wght@500;700&display=swap'},
+    {id:'woodstock', disp:'Lilita One', post:'Anton', body:'Lora',
+      href:'https://fonts.googleapis.com/css2?family=Lilita+One&family=Anton&family=Lora:ital,wght@0,500;0,700;1,500&display=swap'},
+    {id:'zomer', disp:'Boogaloo', post:'Paytone One', body:'Nunito',
+      href:'https://fonts.googleapis.com/css2?family=Boogaloo&family=Paytone+One&family=Nunito:ital,wght@0,400;0,700;0,900;1,700&display=swap'},
+    {id:'poster', disp:'Alfa Slab One', post:'Anton', body:'Nunito',
+      href:'https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Nunito:ital,wght@0,400;0,700;0,900;1,700&display=swap'}
+  ];
+  function fontById(id){ for(var i=0;i<FONTS.length;i++) if(FONTS[i].id===id) return FONTS[i]; return FONTS[0]; }
+  function applyFonts(c){
+    var f=fontById(c&&c.lettertype), root=document.documentElement;
+    root.style.setProperty('--f-disp', "'"+f.disp+"',system-ui,sans-serif");
+    root.style.setProperty('--f-post', "'"+f.post+"',Impact,sans-serif");
+    root.style.setProperty('--f-body', "'"+f.body+"',system-ui,sans-serif");
+    var link=document.getElementById('webfonts');
+    if(link && link.getAttribute('href')!==f.href) link.setAttribute('href', f.href);
+  }
+  function normLoose(s){ return String(s||'').toLowerCase().replace(/✿/g,'').replace(/['’]/g,'').replace(/\s+/g,' ').trim(); }
+  function dateKey(s){
+    var m=normLoose(s).match(/(\d{1,2})\s*(januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)/);
+    return m ? (parseInt(m[1],10)+' '+m[2]) : '';
+  }
+  function normalizeEdition(e){
+    e=e||{};
+    return {datum:String(e.datum||''),plaats:String(e.plaats||''),adres:String(e.adres||''),tijd:String(e.tijd||''),bijschrift:String(e.bijschrift||'')};
+  }
+  function editionVisible(e){ return !!(e && (String(e.datum||'').trim() || String(e.plaats||'').trim())); }
+  function editions(c){ return ((c&&Array.isArray(c.edities))?c.edities:[]).map(normalizeEdition).filter(editionVisible); }
+  function chipDuplicatesEdition(text, list){
+    var t=normLoose(text);
+    if(!t||!list||!list.length) return false;
+    var dk=dateKey(t);
+    return list.some(function(e){
+      var d=normLoose(e.datum), p=normLoose(e.plaats), a=normLoose(e.adres);
+      if(p && t===p) return true;
+      if(d && (t===d || t.indexOf(d)>=0)) return true;
+      if(dk && dk===dateKey(d)) return true;
+      if(a && (t===a || (t.length>8 && a.indexOf(t)>=0))) return true;
+      return false;
+    });
+  }
+  function isDateCard(k, list){
+    if(!list||!list.length) return false;
+    var lab=normLoose(k&&k.label);
+    return lab==='datum'||lab==='tijd'||lab==='locatie'||lab==='plaats'||lab==='waar'||lab==='wanneer';
+  }
+  function editionFromLegacy(c){
+    var datum='', plaats='', adres='', tijd='', bijschrift='';
+    ((c.praktisch&&c.praktisch.kaarten)||[]).forEach(function(k){
+      var lab=normLoose(k.label);
+      if(lab.indexOf('datum')>=0) datum=[k.waarde, k.onderAlsLabel?'':k.onder].filter(Boolean).join(' ').replace(/\s+/g,' ').trim();
+      else if(lab.indexOf('locatie')>=0 || lab.indexOf('plaats')>=0){ plaats=String(k.waarde||'').trim(); if(!k.onderAlsLabel) adres=String(k.onder||'').trim(); }
+      else if(lab.indexOf('tijd')>=0){ tijd=String(k.waarde||'').trim(); if(k.onder && !k.onderAlsLabel) bijschrift=String(k.onder).trim(); }
+    });
+    var chips=(c.hero&&c.hero.chips)||[];
+    if(!datum) chips.forEach(function(ch){ var raw=String(ch.tekst||'').replace(/^✿\s*/,'').trim(); if(!datum && dateKey(raw)) datum=raw; });
+    if(!plaats) chips.forEach(function(ch){
+      var raw=String(ch.tekst||'').replace(/^✿\s*/,'').trim(), t=normLoose(raw);
+      if(plaats||!t||ch.opvallend||dateKey(t)||/\d:\d/.test(t)||/gratis|entree/.test(t)) return;
+      plaats=raw;
+    });
+    if(!datum && !plaats) return null;
+    return {datum:datum,plaats:plaats,adres:adres,tijd:tijd,bijschrift:bijschrift};
+  }
+  /* Oude content.json (één datum in de vakjes) wordt omgezet zonder iets weg te gooien:
+     de tekst verhuist naar edities; dubbele datum-chips worden niet nog eens getoond. */
+  function migrateContent(c){
+    if(!c||typeof c!=='object') return c;
+    var created=false;
+    if(!Array.isArray(c.edities)){
+      var one=editionFromLegacy(c);
+      c.edities=one?[normalizeEdition(one)]:[];
+      created=!!one;
+    } else c.edities=c.edities.map(normalizeEdition);
+    if(created){
+      if(c.hero&&Array.isArray(c.hero.chips)) c.hero.chips=c.hero.chips.filter(function(ch){ return !chipDuplicatesEdition(ch.tekst,c.edities); });
+      if(c.tickers&&Array.isArray(c.tickers.onder)) c.tickers.onder=c.tickers.onder.filter(function(w){ return !chipDuplicatesEdition(w,c.edities); });
+      if(c.praktisch&&Array.isArray(c.praktisch.kaarten)) c.praktisch.kaarten=c.praktisch.kaarten.filter(function(k){ return !isDateCard(k,c.edities); });
+      if(c.praktisch && c.edities.length && dateKey(c.praktisch.sticker) && dateKey(c.praktisch.sticker)===dateKey(c.edities[0].datum)) c.praktisch.sticker='';
+    }
+    if(!c.lettertype) c.lettertype='bellen';
+    return c;
+  }
+  var MAAND={januari:'jan',februari:'feb',maart:'mrt',april:'apr',augustus:'aug',september:'sep',oktober:'okt',november:'nov',december:'dec'};
+  function shortDatum(datum){
+    var s=String(datum||'').replace(/\b20\d\d\b/g,'').replace(/['’]\s*\d{2}\b/g,'').replace(/\b(zaterdag|zondag|maandag|dinsdag|woensdag|donderdag|vrijdag)\b\.?/gi,'').replace(/\s+/g,' ').trim();
+    Object.keys(MAAND).forEach(function(k){ s=s.replace(new RegExp('\\b'+k+'\\b','i'), MAAND[k]); });
+    return s;
+  }
+  function stickerFromEditions(list){
+    if(!list.length) return '';
+    if(list.length===1){
+      var d=String(list[0].datum||'').trim(), y=(d.match(/\b20\d\d\b/)||[])[0]||'', rest=shortDatum(d)||String(list[0].plaats||'').trim();
+      return y ? (rest+'\n'+y) : rest;
+    }
+    return list.map(function(e){ return shortDatum(e.datum)||String(e.plaats||'').trim(); }).filter(Boolean).join('\n');
+  }
+  function sharedTime(list){
+    if(!list.length) return '';
+    var times=list.map(function(e){ return String(e.tijd||'').trim(); });
+    if(times.some(function(t){ return !t; })) return '';
+    return times.every(function(t){ return t===times[0]; }) ? times[0] : '';
+  }
+  function sameTime(a,b){
+    var da=String(a||'').replace(/[^\d]/g,''), db=String(b||'').replace(/[^\d]/g,'');
+    return da.length>=6 && da===db;
+  }
+  function metaDescription(c){
+    var custom=(c.algemeen&&c.algemeen.beschrijving!=null)?String(c.algemeen.beschrijving).trim():'';
+    var list=editions(c);
+    if(!list.length) return custom;
+    var when=list.map(function(e){ return [String(e.datum||'').trim(), String(e.plaats||'').trim()].filter(Boolean).join(' '); }).filter(Boolean).join(', ');
+    if(!when) return custom;
+    if(!custom || custom==='Conceptpresentatie') return 'Festival op Wielen — '+when+'.';
+    var plain=normLoose(custom);
+    var allMentioned=list.every(function(e){ var k=dateKey(e.datum); return k && plain.indexOf(k)>=0; });
+    if(allMentioned) return custom;
+    var glued=custom.replace(/[. ]*$/,'')+'. Data: '+when+'.';
+    return glued.length<=220 ? glued : custom;
+  }
+  function applySticker(c){
+    var el=document.querySelector('[data-cm="praktisch.sticker"]'); if(!el) return;
+    var custom=c.praktisch&&String(c.praktisch.sticker||'').trim();
+    var text=custom||stickerFromEditions(editions(c));
+    if(!custom && text) setMulti(el, text);
+    el.classList.toggle('dense', text.split('\n').length>2);
+  }
+  function renderFooterPlaces(c){
+    var el=document.querySelector('[data-c="footer.adres"]'); if(!el) return;
+    var list=editions(c); if(!list.length) return;
+    var extra=c.footer&&String(c.footer.adres||'').trim();
+    el.textContent='';
+    list.forEach(function(e,i){
+      if(i) el.appendChild(document.createElement('br'));
+      var bits=[];
+      if(String(e.datum||'').trim()) bits.push(String(e.datum).trim());
+      if(String(e.plaats||'').trim()) bits.push(String(e.plaats).trim());
+      var line=bits.join(' · ');
+      if(String(e.adres||'').trim()) line+=(line?' — ':'')+String(e.adres).trim();
+      el.appendChild(document.createTextNode(line));
+    });
+    if(extra && el.textContent.toLowerCase().indexOf(extra.toLowerCase())<0){
+      el.appendChild(document.createElement('br'));
+      el.appendChild(document.createTextNode(extra));
+    }
+  }
+
   /* koppen worden per letter geanimeerd; bij opnieuw vullen bouwen we ze opnieuw op */
   function splitHeading(hd,txt){
     var lit=hd.classList.contains('lit');
@@ -736,7 +893,18 @@ body.locked{overflow:hidden}
     },
     chips:function(el,c){
       el.textContent='';
-      (c.hero.chips||[]).forEach(function(ch){ el.appendChild(mk('span','chip'+(ch.opvallend?' hot':''),ch.tekst)); });
+      var list=editions(c), shared=sharedTime(list);
+      list.forEach(function(e){
+        var bits=[];
+        if(String(e.datum||'').trim()) bits.push(String(e.datum).trim());
+        if(String(e.plaats||'').trim()) bits.push(String(e.plaats).trim());
+        if(bits.length) el.appendChild(mk('span','chip','✿ '+bits.join(' · ')));
+      });
+      if(shared && !(c.hero.chips||[]).some(function(ch){ return sameTime(ch.tekst, shared); })) el.appendChild(mk('span','chip', shared));
+      (c.hero.chips||[]).forEach(function(ch){
+        if(list.length && chipDuplicatesEdition(ch.tekst, list)) return;
+        el.appendChild(mk('span','chip'+(ch.opvallend?' hot':''), ch.tekst||''));
+      });
     },
     doen:function(el,c){
       el.textContent='';
@@ -770,7 +938,16 @@ body.locked{overflow:hidden}
     },
     kaarten:function(el,c){
       el.textContent='';
-      (c.praktisch.kaarten||[]).forEach(function(k){
+      var list=editions(c);
+      list.forEach(function(e){
+        var card=mk('div','card'), place=String(e.plaats||'').trim();
+        card.appendChild(mk('div','k'+(place.length>18?' long':''), place||'Datum'));
+        var v=mk('div','v', String(e.datum||'').trim()||place);
+        [e.tijd,e.adres,e.bijschrift].forEach(function(line){ line=String(line||'').trim(); if(line) v.appendChild(mk('small',null,line)); });
+        card.appendChild(v); el.appendChild(card);
+      });
+      ((c.praktisch&&c.praktisch.kaarten)||[]).forEach(function(k){
+        if(isDateCard(k, list)) return;
         var card=mk('div','card');
         card.appendChild(mk('div','k',k.label||''));
         var v=mk('div','v',k.waarde||'');
@@ -791,17 +968,36 @@ body.locked{overflow:hidden}
     }
   };
   function tickers(c){
+    c=c||{};
     function fill(id,words,sep){
       var t=document.getElementById(id); if(!t) return;
       t.textContent='';
-      for(var r=0;r<2;r++){ (words||[]).forEach(function(w){ t.appendChild(mk('span',null,w)); t.appendChild(mk('span',null,sep)); }); }
+      for(var r=0;r<2;r++){ (words||[]).forEach(function(w){
+        if(!String(w||'').trim()) return;
+        t.appendChild(mk('span',null,w)); t.appendChild(mk('span',null,sep));
+      }); }
     }
-    fill('tick',c.tickers.boven,'✿'); fill('tick2',c.tickers.onder,'✦');
+    var onder=(c.tickers&&c.tickers.onder)?c.tickers.onder.slice():[];
+    var list=editions(c);
+    if(list.length){
+      var labels=list.map(function(e){
+        var bits=[];
+        if(String(e.datum||'').trim()) bits.push(String(e.datum).trim());
+        if(String(e.plaats||'').trim()) bits.push(String(e.plaats).trim());
+        return bits.join(' · ');
+      }).filter(Boolean);
+      onder=labels.concat(onder.filter(function(w){ return !chipDuplicatesEdition(w, list); }));
+    }
+    fill('tick', c.tickers&&c.tickers.boven, '✿');
+    fill('tick2', onder, '✦');
   }
 
   function render(c){
-    if(!c||!c.hero) return;
+    if(!c||typeof c!=='object') return;
+    migrateContent(c);
+    if(!c.hero) return;
     CONTENT=c;
+    applyFonts(c);
     document.querySelectorAll('[data-c]').forEach(function(el){ setText(el,get(c,el.getAttribute('data-c'))); });
     document.querySelectorAll('[data-cm]').forEach(function(el){ var v=get(c,el.getAttribute('data-cm')); if(v!=null) setMulti(el,v); });
     document.querySelectorAll('[data-cp]').forEach(function(el){ var v=get(c,el.getAttribute('data-cp')); if(v!=null) setParas(el,v); });
@@ -819,9 +1015,13 @@ body.locked{overflow:hidden}
       var f=LISTS[el.getAttribute('data-cl')]; if(f) f(el,c);
     });
     tickers(c);
+    applySticker(c);
+    renderFooterPlaces(c);
     if(c.algemeen){
       if(c.algemeen.tabbladtitel) document.title=c.algemeen.tabbladtitel;
-      var md=document.querySelector('meta[name=description]'); if(md&&c.algemeen.beschrijving!=null) md.setAttribute('content',c.algemeen.beschrijving);
+      var md=document.querySelector('meta[name=description]');
+      var desc=metaDescription(c);
+      if(md&&desc) md.setAttribute('content', desc);
     }
     rendered=true;
     if(booted){ observeAll(); }
@@ -913,9 +1113,13 @@ body.locked{overflow:hidden}
     }
     if(!rendered){
       /* nog geen content.json binnen: vul tickers en carrousel vanuit de pagina zelf */
-      tickers({tickers:{
+      tickers({edities:[
+          {datum:'17 april 2027',plaats:'Zevenbergen'},
+          {datum:'1 mei 2027',plaats:'St. Willebrord / Rucphen'},
+          {datum:'29 mei 2027',plaats:'Ridderkerk'}
+        ], tickers:{
         boven:['Live bands','Oldtimers','Foodtrucks','Festivalmarkt','Retro campers','Gratis entree'],
-        onder:['Zaterdag 17 april ’27','Zevenbergen','Gratis entree','Oude Suikerfabriek']}});
+        onder:['Gratis entree']}});
       startStack();
     }
     observeAll();
