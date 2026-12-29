@@ -1,6 +1,6 @@
 {
   "_versie": 1,
-  "_bijgewerkt": "2026-12-29T13:03:37.841Z",
+  "_bijgewerkt": "2026-12-29T13:05:10.767Z",
   "_door": "nezzevents@gmail.com",
   "algemeen": {
     "naam": "Festival op Wielen",
@@ -226,7 +226,7 @@
         "onderAlsLabel": false
       },
       {
-        "label": "ENTREE",
+        "label": "Entree",
         "waarde": "Gratis",
         "onder": "15:00 - 22:00",
         "onderAlsLabel": true
