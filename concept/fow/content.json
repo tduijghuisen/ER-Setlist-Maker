@@ -1,6 +1,6 @@
 {
   "_versie": 1,
-  "_bijgewerkt": "2026-12-29T11:57:53.936Z",
+  "_bijgewerkt": "2026-12-29T12:31:55.615Z",
   "_door": "nezzevents@gmail.com",
   "algemeen": {
     "naam": "Festival op Wielen",
@@ -142,62 +142,53 @@
     ]
   },
   "oldtimers": {
-    "kopje": "Oldtimers",
-    "titel": "Chroom in het gras",
-    "tekst": "Van een strak gepoetste Amerikaan tot een brommer met verhalen: het hele terrein staat vol klassiekers. Eigenaren staan er gewoon bij, dus vraag gerust door — de mooiste verhalen staan niet op het bordje.",
-    "afsluiter": "Volledig gerestaureerd of juist met karakter — alles mag er zijn.",
+    "kopje": "",
+    "titel": "Old but Gold",
+    "tekst": "Heb je een mooie oldtimer? Dan mag jouw trots natuurlijk niet ontbreken op Festival op Wielen! Voor slechts €10,- heb je een plekje op het festivalterrein, tussen andere liefhebbers, met de hele middag en avond livemuziek, foodtrucks, gezellige barretjes en de enige echte Ibiza Market. Een heerlijk dagje uit voor jou én je klassieker!",
+    "afsluiter": "",
     "knop": {
-      "tekst": "Meld je klassieker aan →",
+      "tekst": "Meld je oldtimer aan →",
       "link": "#meedoen"
     },
     "foto": {
-      "src": "img/cars.jpg",
+      "src": "img/u/oldtimers-foto-202612291331-7jd7.jpg",
       "alt": "Rij glimmende klassieke auto's op het gras in het gouden avondlicht"
     }
   },
   "lineup": {
-    "kopje": "Line-up",
-    "titel": "De hele dag muziek",
-    "labels": [
-      {
-        "tekst": "Onder voorbehoud",
-        "kleur": "koraal"
-      },
-      {
-        "tekst": "Concept-invulling",
-        "kleur": "creme"
-      }
-    ],
+    "kopje": "",
+    "titel": "The Line-up",
+    "labels": [],
     "acts": [
       {
-        "tijd": "15:00",
-        "naam": "DJ Vinyl",
-        "omschrijving": "Sixties & seventies platen"
+        "tijd": "",
+        "naam": "Coffin Dodgers",
+        "omschrijving": "Johnny Cash"
       },
       {
-        "tijd": "16:30",
-        "naam": "Woodstock Tribute",
-        "omschrijving": "Flower power classics"
+        "tijd": "",
+        "naam": "ROUSTABOUTS",
+        "omschrijving": "Rock & Roll"
       },
       {
-        "tijd": "18:30",
-        "naam": "Drukwerk",
-        "omschrijving": "Nederpop & meezingers"
+        "tijd": "",
+        "naam": "45 miles",
+        "omschrijving": "Golden Earring"
       },
       {
-        "tijd": "20:30",
-        "naam": "Rock-'n-roll act",
-        "omschrijving": "Dansvloer vol"
+        "tijd": "",
+        "naam": "The Explosion Rockets",
+        "omschrijving": "Rock & Roll"
       },
       {
-        "tijd": "22:30",
-        "naam": "Afterparty",
-        "omschrijving": "Tot de lichten aan gaan"
+        "tijd": "",
+        "naam": "Creedence Commotion Revival",
+        "omschrijving": "CCR"
       }
     ],
-    "voetnoot": "Indicatieve invulling voor dit concept — namen en tijden onder voorbehoud.",
+    "voetnoot": "In St. Willebrord staat Creedence Commotion Revival op het podium in plaats van 45 Miles. Hou onze socials in de gaten voor de line-up per editie!",
     "foto": {
-      "src": "img/band.jpg",
+      "src": "img/u/lineup-foto-202612291331-qtb4.jpg",
       "alt": "Band op het podium met dansend publiek in de schemering"
     }
   },
