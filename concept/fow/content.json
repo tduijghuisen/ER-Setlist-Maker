@@ -1,6 +1,6 @@
 {
   "_versie": 1,
-  "_bijgewerkt": "2026-12-29T11:04:04.490Z",
+  "_bijgewerkt": "2026-12-29T11:57:53.936Z",
   "_door": "nezzevents@gmail.com",
   "algemeen": {
     "naam": "Festival op Wielen",
@@ -78,66 +78,66 @@
     ]
   },
   "over": {
-    "kopje": "Back to the 60s & 70s",
-    "titel": "Het festival voor levensgenieters",
+    "kopje": "",
+    "titel": "Het festival met een retro hart",
     "intro": "Geen strakke schema's, maar een dag die rolt zoals hij rolt.",
-    "tekst": "Op het terrein van de Oude Suikerfabriek staat alles in het teken van muziek, vrijheid en vintage pracht. Tussen glimmende klassiekers, retro campers en vintage caravans slenter je van de festivalmarkt naar de foodtrucks, met livemuziek die je zó terugzet in de tijd van flower power en rock-'n-roll.\n\nVolledig gerestaureerd of juist met karakter: alles mag er zijn. Neem je stoeltje mee, pak een burger, en laat de middag overlopen in de avond.",
+    "tekst": "Op het festivalterrein staat alles in het teken van muziek, vrijheid en vintage pracht. Tussen de oldtimers, gezellige barretjes en foodtrucks struin je langs de kleurrijke stands van de enige echte Ibiza Market, terwijl de livemuziek je zó mee terugneemt naar de tijd van flower power en rock-’n-roll.\n\nNeem je stoeltje mee, pak een drankje en een burger, en laat de middag overlopen in de avond.",
     "foto": {
       "src": "img/markt.jpg",
-      "alt": "Festivalmarkt met kraampjes vol retro kleding en vintage vondsten"
+      "alt": "Ibiza Market met kraampjes vol boho kleding, interieuraccessoires en sieraden"
     }
   },
   "sfeer": {
     "foto": {
-      "src": "img/hero.jpg",
+      "src": "img/u/sfeer-foto-202612291257-s1ue.jpg",
       "alt": "Publiek danst bij het podium tussen de geparkeerde oldtimers"
     }
   },
   "doen": {
-    "kopje": "Wat is er te doen",
-    "titel": "Alles op wielen",
+    "kopje": "",
+    "titel": "WAT IS ER TE BELEVEN?",
     "items": [
       {
         "icoon": "🎸",
         "titel": "Live bands",
         "label": "Hele dag",
-        "labelkleur": "geel",
-        "tekst": "Rock-'n-roll, sixties en een flinke scheut Woodstock. De hele middag en avond door."
+        "labelkleur": "koraal",
+        "tekst": "Van swingende sixties en rockende seventies tot de lekkerste eighties. De hele middag en avond een flinke dosis good old rock-’n-roll!"
       },
       {
         "icoon": "🚗",
         "titel": "Oldtimers",
-        "label": "Te-koop plein",
-        "labelkleur": "koraal",
-        "tekst": "Auto's, motoren en brommers — van showroomstaat tot heerlijk doorleefd."
-      },
-      {
-        "icoon": "🚐",
-        "titel": "Campers & caravans",
-        "label": "Retro",
-        "labelkleur": "groen",
-        "tekst": "Retro busjes en vintage caravans, dwars tussen het publiek geparkeerd."
+        "label": "EYE CANDY",
+        "labelkleur": "geel",
+        "tekst": "Van ronkende Amerikaanse V8’s tot de mooiste oldtimers en stoere motoren. Overal op het festivalterrein kom je bijzondere exemplaren tegen."
       },
       {
         "icoon": "🌸",
-        "titel": "Festivalmarkt",
+        "titel": "Ibiza Market",
         "label": "Struinen",
-        "labelkleur": "creme",
-        "tekst": "Hippie & vintage: kleding, accessoires, platen en woonvondsten. Struinen tot je iets vindt."
+        "labelkleur": "groen",
+        "tekst": "Lekker struinen over de enige echte Ibiza Market, tussen boho kleding, sieraden, vintage pareltjes en de leukste spullen voor in huis."
       },
       {
         "icoon": "🍔",
-        "titel": "Foodtrucks",
-        "label": "Zoet & hartig",
-        "labelkleur": "geel",
-        "tekst": "Van hartige klassiekers tot zoete lekkernijen, met een fris glas erbij."
+        "titel": "Food & drinks",
+        "label": "Yummy",
+        "labelkleur": "groen",
+        "tekst": "Van lekkere burgers tot zoete verwennerij bij de foodtrucks. Haal een drankje bij de bar en geniet ondertussen van de livemuziek!"
       },
       {
         "icoon": "💈",
-        "titel": "Barberbus & kids",
-        "label": "Kids corner",
-        "labelkleur": "groen",
-        "tekst": "Even in het scheermes? En voor de kleinsten een eigen kids-corner."
+        "titel": "Barberbus",
+        "label": "stay sharp",
+        "labelkleur": "geel",
+        "tekst": "Een frisse coupe, een strak geschoren baard of een echte oldschool look? Neem plaats in de barberbus en laat je onder handen nemen."
+      },
+      {
+        "icoon": "🕰️",
+        "titel": "tijden",
+        "label": "good times",
+        "labelkleur": "koraal",
+        "tekst": "Van 15.00 tot 22.00 is het één en al gezelligheid op het festivalterrein. Kom lekker struinen, dansen, eten, drinken en geniet tot in de avond!"
       }
     ]
   },
