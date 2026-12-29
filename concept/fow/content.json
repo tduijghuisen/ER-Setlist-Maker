@@ -1,6 +1,6 @@
 {
   "_versie": 1,
-  "_bijgewerkt": "2026-12-29T12:31:55.615Z",
+  "_bijgewerkt": "2026-12-29T12:41:54.115Z",
   "_door": "nezzevents@gmail.com",
   "algemeen": {
     "naam": "Festival op Wielen",
@@ -193,12 +193,12 @@
     }
   },
   "eten": {
-    "kopje": "Eten & drinken",
-    "titel": "Foodtrucks & koud bier",
-    "tekst": "Een rij foodtrucks langs het terrein, een caravanbar in het midden en genoeg plek om neer te ploffen. Van burgers en friet tot iets zoets voor later op de avond.",
-    "afsluiter": "Blijf plakken tot de lampjes aangaan.",
+    "kopje": "",
+    "titel": "Foodtrucks & drankjes",
+    "tekst": "Lekker eten, een drankje erbij en genieten van de livemuziek. Met diverse lekkere foodtrucks en barretjes is er voor ieder wat wils. Even bijkletsen, lekker zitten of met een drankje in de hand genieten van de festivalsfeer!",
+    "afsluiter": "",
     "foto": {
-      "src": "img/food.jpg",
+      "src": "img/u/eten-foto-202612291341-rkey.jpg",
       "alt": "Foodtrucks en een caravanbar met lampjes in de avond"
     }
   },
