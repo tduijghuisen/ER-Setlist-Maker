@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
-<title>Festival op Wielen — concept</title>
-<meta name="description" content="Conceptpresentatie" />
+<title>Festival op Wielen</title>
+<meta name="description" content="Festival op Wielen: livemuziek - oldtimers - Ibiza Market - Food &amp; Drinks - 60s - 70s - 80s - barberbus - dagjeweg - zevenbergen - st.willebrord - ridderkerk" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&family=Anton&family=Nunito:ital,wght@0,400;0,700;0,900;1,700&display=swap" rel="stylesheet">
@@ -105,11 +104,6 @@ h2.sec + .ptxt > p:first-child{margin-top:0}
 .btn:active{transform:translate(2px,3px);box-shadow:2px 3px 0 var(--sh)}
 .btn.coral{background:var(--coral);color:#fff}
 .btn.ghost{background:transparent}
-
-/* ---------- concept ribbon ---------- */
-.conceptbar{position:relative;z-index:5;background:var(--brown);color:var(--cream);
-  font-family:var(--f-post);letter-spacing:.12em;text-transform:uppercase;font-size:12px;
-  text-align:center;padding:8px 14px}
 
 /* ---------- nav ---------- */
 .nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(8px);
@@ -378,7 +372,7 @@ h2.sec:hover .ch{animation:wiggle .55s ease both;animation-delay:calc(var(--i) *
 <div id="site" class="hidden">
 
 <div class="bgfx" aria-hidden="true">
-  <video id="bgvid" autoplay muted loop playsinline preload="metadata" poster="img/bg-poster.jpg"></video>
+  <video id="bgvid" autoplay="" muted="" loop="" playsinline="" preload="metadata" poster="img/bg-poster.jpg"></video>
   <div class="bgfx-veil"></div>
   <div class="bgfx-dots"></div>
 </div>
@@ -389,18 +383,16 @@ h2.sec:hover .ch{animation:wiggle .55s ease both;animation-delay:calc(var(--i) *
 <div class="progress" id="prog" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
-<div class="conceptbar">✿ Conceptpresentatie · niet openbaar · geen officiële uitgave van Festival op Wielen ✿</div>
-
 <nav class="nav">
   <div class="wrap">
     <span class="mark" data-c="algemeen.naam">Festival op Wielen</span>
     <ul>
-      <li><a href="#over" data-c="menu.over">Het festival</a></li>
-      <li><a href="#doen" data-c="menu.doen">Te doen</a></li>
-      <li><a href="#oldtimers" data-c="menu.oldtimers">Oldtimers</a></li>
-      <li><a href="#lineup" data-c="menu.lineup">Line-up</a></li>
-      <li><a href="#praktisch" data-c="menu.praktisch">Praktisch</a></li>
-      <li><a href="#meedoen" data-c="menu.meedoen">Meedoen</a></li>
+      <li><a href="#over" data-c="menu.over"></a></li>
+      <li><a href="#doen" data-c="menu.doen"></a></li>
+      <li><a href="#oldtimers" data-c="menu.oldtimers"></a></li>
+      <li><a href="#lineup" data-c="menu.lineup"></a></li>
+      <li><a href="#praktisch" data-c="menu.praktisch"></a></li>
+      <li><a href="#meedoen" data-c="menu.meedoen"></a></li>
     </ul>
   </div>
 </nav>
@@ -412,57 +404,41 @@ h2.sec:hover .ch{animation:wiggle .55s ease both;animation-delay:calc(var(--i) *
   <div class="hero-inner wrap">
     <div class="logolock">
       <span class="sunburst" aria-hidden="true"></span>
-      <img class="hero-logo" data-ci="hero.logo" src="img/logo-mark.png"
-           alt="Festival op Wielen" width="1200" height="756" fetchpriority="high" />
+      <img class="hero-logo" data-ci="hero.logo" src="img/u/hero-logo-202612291204-g41a.png" alt="Festival op Wielen" width="1200" height="756" fetchpriority="high">
     </div>
-        <ul class="stack" data-cl="woorden" aria-label="Wat je kunt verwachten">
-      <li>Live bands</li>
-      <li>Foodtrucks</li>
-      <li>Oldtimers</li>
-      <li>Festivalmarkt</li>
-    </ul>
-    <p class="hero-lead" data-c="hero.ondertitel">Waar muziek, mensen en het moment samenkomen.</p>
+        <ul class="stack" data-cl="woorden" aria-label="Wat je kunt verwachten"><li>Live bands</li><li>Foodtrucks</li><li>Oldtimers</li><li>Ibiza Market</li></ul>
+    <p class="hero-lead" data-c="hero.ondertitel">LET’S ROCK AND ROLL  </p>
 
-    <div class="chips" data-cl="chips">
-      <span class="chip">✿ Zaterdag 17 april ’27</span>
-      <span class="chip">15:00 – 00:00</span>
-      <span class="chip">Zevenbergen</span>
-      <span class="chip hot">Gratis entree</span>
-    </div>
+    <div class="chips" data-cl="chips"><span class="chip">✿ the explosion rockets</span><span class="chip">✿ creedence commotion revival</span><span class="chip">✿ the roustabouts</span><span class="chip">✿ 45 miles</span><span class="chip">✿ coffin dodgers</span></div>
 
     <div class="hero-cta">
       <a class="btn coral" href="#meedoen" data-ck="hero.knop1">Kom met je oldtimer →</a>
-      <a class="btn" href="#lineup" data-ck="hero.knop2">Bekijk de line-up</a>
+      <a class="btn" href="https://www.ibizamarket.nl" data-ck="hero.knop2" target="_blank" rel="noopener">BOEK EEN STAND OP DE MARKT →</a>
     </div>
   </div>
 
-  <span class="sticker pulse hide-sm" style="right:6vw;top:15vh;transform:rotate(-11deg)" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50.00,0.00 55.62,10.90 64.09,2.03 66.41,14.07 77.03,7.94 75.87,20.15 87.79,17.26 83.23,28.64 95.48,29.23 87.90,38.87 99.49,42.88 89.50,50.00 99.49,57.12 87.90,61.13 95.48,70.77 83.23,71.36 87.79,82.74 75.87,79.85 77.03,92.06 66.41,85.93 64.09,97.97 55.62,89.10 50.00,100.00 44.38,89.10 35.91,97.97 33.59,85.93 22.97,92.06 24.13,79.85 12.21,82.74 16.77,71.36 4.52,70.77 12.10,61.13 0.51,57.12 10.50,50.00 0.51,42.88 12.10,38.87 4.52,29.23 16.77,28.64 12.21,17.26 24.13,20.15 22.97,7.94 33.59,14.07 35.91,2.03 44.38,10.90" fill="#F6C445"/><circle cx="50" cy="50" r="33" fill="none" stroke="#B4552B" stroke-width="2.5" stroke-dasharray="4 3"/></svg><b data-cm="hero.sticker">Sixties<br>&amp;<br>Seventies</b></span>
+  <span class="sticker pulse hide-sm" style="right:6vw;top:15vh;transform:rotate(-11deg)" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50.00,0.00 55.62,10.90 64.09,2.03 66.41,14.07 77.03,7.94 75.87,20.15 87.79,17.26 83.23,28.64 95.48,29.23 87.90,38.87 99.49,42.88 89.50,50.00 99.49,57.12 87.90,61.13 95.48,70.77 83.23,71.36 87.79,82.74 75.87,79.85 77.03,92.06 66.41,85.93 64.09,97.97 55.62,89.10 50.00,100.00 44.38,89.10 35.91,97.97 33.59,85.93 22.97,92.06 24.13,79.85 12.21,82.74 16.77,71.36 4.52,70.77 12.10,61.13 0.51,57.12 10.50,50.00 0.51,42.88 12.10,38.87 4.52,29.23 16.77,28.64 12.21,17.26 24.13,20.15 22.97,7.94 33.59,14.07 35.91,2.03 44.38,10.90" fill="#F6C445"></polygon><circle cx="50" cy="50" r="33" fill="none" stroke="#B4552B" stroke-width="2.5" stroke-dasharray="4 3"></circle></svg><b data-cm="hero.sticker">sixties <br>seventies<br>eighties</b></span>
   <a class="scrollcue" href="#over" aria-label="Naar beneden"><span></span></a>
 </header>
 
 <div class="ticker" aria-hidden="true">
-  <div class="ticker-track" id="tick"></div>
+  <div class="ticker-track" id="tick"><span>zaterdag 17 april ‘27 - zevenbergen</span><span>✿</span><span>gratis entree</span><span>✿</span><span>zaterdag 1 mei ‘27 - st. willebrord</span><span>✿</span><span>gratis entree</span><span>✿</span><span>zaterdag 29 mei ‘27 - ridderkerk</span><span>✿</span><span>Gratis entree</span><span>✿</span><span>zaterdag 17 april ‘27 - zevenbergen</span><span>✿</span><span>gratis entree</span><span>✿</span><span>zaterdag 1 mei ‘27 - st. willebrord</span><span>✿</span><span>gratis entree</span><span>✿</span><span>zaterdag 29 mei ‘27 - ridderkerk</span><span>✿</span><span>Gratis entree</span><span>✿</span></div>
 </div>
 <div class="ticker alt" aria-hidden="true">
-  <div class="ticker-track rev" id="tick2"></div>
+  <div class="ticker-track rev" id="tick2"><span>Live bands</span><span>✦</span><span>oldtimers</span><span>✦</span><span>foodtrucks</span><span>✦</span><span>drinks</span><span>✦</span><span>ibiza market</span><span>✦</span><span>Gratis entree</span><span>✦</span><span>Live bands</span><span>✦</span><span>oldtimers</span><span>✦</span><span>foodtrucks</span><span>✦</span><span>drinks</span><span>✦</span><span>ibiza market</span><span>✦</span><span>Gratis entree</span><span>✦</span></div>
 </div>
 
 <!-- OVER -->
 <section id="over">
   <div class="wrap split">
     <div class="rv floatpanel">
-      <p class="eyebrow" data-c="over.kopje">Back to the 60s &amp; 70s</p>
-      <h2 class="sec" data-c="over.titel">Het festival voor levensgenieters</h2>
+      <p class="eyebrow" data-c="over.kopje"></p>
+      <h2 class="sec" data-c="over.titel">Het festival met een retro hart</h2>
       <p class="lead" data-c="over.intro">Geen strakke schema's, maar een dag die rolt zoals hij rolt.</p>
-      <div class="ptxt" data-cp="over.tekst"><p>Op het terrein van de Oude Suikerfabriek staat alles in het teken van muziek, vrijheid en
-        vintage pracht. Tussen glimmende klassiekers, retro campers en vintage caravans slenter je
-        van de festivalmarkt naar de foodtrucks, met livemuziek die je zó terugzet in de tijd van
-        flower power en rock-'n-roll.</p>
-      <p>Volledig gerestaureerd of juist met karakter: alles mag er zijn. Neem je stoeltje mee,
-        pak een burger, en laat de middag overlopen in de avond.</p></div>
+      <div class="ptxt" data-cp="over.tekst"><p>Op Festival op Wielen staat alles in het teken van muziek, vrijheid en gezelligheid. Tussen alle oldtimers, foodtrucks en barretjes struin je langs de kleurrijke stands van de enige echte Ibiza Market, terwijl de livemuziek je zó mee terugneemt naar de tijd van flower power en rock-’n-roll.</p><p>Haal iets lekkers bij een van de foodtrucks, bestel een drankje aan de bar en geniet van de livemuziek tot de zon ondergaat.</p></div>
     </div>
     <figure class="photo tilt rv">
-      <img data-ci="over.foto" src="img/markt.jpg" alt="Festivalmarkt met kraampjes vol retro kleding en vintage vondsten" width="1000" height="747" loading="lazy" />
+      <img data-ci="over.foto" src="img/markt.jpg" alt="Ibiza Market met kraampjes vol boho kleding, interieuraccessoires en sieraden" width="1000" height="747" loading="lazy">
     </figure>
   </div>
 </section>
@@ -470,51 +446,36 @@ h2.sec:hover .ch{animation:wiggle .55s ease both;animation-delay:calc(var(--i) *
 <!-- SFEERBAND -->
 <section class="moodband" aria-hidden="false">
   <figure class="moodfig">
-    <img data-ci="sfeer.foto" src="img/hero.jpg" alt="Publiek danst bij het podium tussen de geparkeerde oldtimers" width="1800" height="1005" loading="lazy" />
+    <img data-ci="sfeer.foto" src="img/u/sfeer-foto-202612291257-s1ue.jpg" alt="Publiek danst bij het podium tussen de geparkeerde oldtimers" width="1800" height="1005" loading="lazy">
   </figure>
 </section>
 
 <!-- TE DOEN -->
 <section id="doen">
-  <div class="boltwrap" aria-hidden="true"><svg class="bolt2 r" viewBox="0 0 60 120"><defs><pattern id="ht" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="#F6C445"/></pattern></defs><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="#B4552B"/><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="url(#ht)" opacity=".85"/></svg><svg class="bolt2 l" viewBox="0 0 60 120"><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="#EF8A2E" opacity=".75"/><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="url(#ht)" opacity=".7"/></svg></div>
+  <div class="boltwrap" aria-hidden="true"><svg class="bolt2 r" viewBox="0 0 60 120"><defs><pattern id="ht" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="#F6C445"></circle></pattern></defs><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="#B4552B"></polygon><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="url(#ht)" opacity=".85"></polygon></svg><svg class="bolt2 l" viewBox="0 0 60 120"><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="#EF8A2E" opacity=".75"></polygon><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="url(#ht)" opacity=".7"></polygon></svg></div>
   <div class="wrap">
     <div class="center rv" style="margin-bottom:32px">
-      <p class="eyebrow" data-c="doen.kopje">Wat is er te doen</p>
-      <h2 class="sec" data-c="doen.titel">Alles op wielen</h2>
+      <p class="eyebrow" data-c="doen.kopje"></p>
+      <h2 class="sec" data-c="doen.titel">WAT IS ER TE BELEVEN?</h2>
     </div>
-    <div class="grid g3" data-cl="doen">
-      <div class="card doe rv"><div class="ico">🎸</div><div class="bhead"><h3>Live bands</h3><span class="badge">Hele dag</span></div>
-        <p>Rock-'n-roll, sixties en een flinke scheut Woodstock. De hele middag en avond door.</p></div>
-      <div class="card doe rv"><div class="ico">🚗</div><div class="bhead"><h3>Oldtimers</h3><span class="badge coral">Te-koop plein</span></div>
-        <p>Auto's, motoren en brommers — van showroomstaat tot heerlijk doorleefd.</p></div>
-      <div class="card doe rv"><div class="ico">🚐</div><div class="bhead"><h3>Campers &amp; caravans</h3><span class="badge sage">Retro</span></div>
-        <p>Retro busjes en vintage caravans, dwars tussen het publiek geparkeerd.</p></div>
-      <div class="card doe rv"><div class="ico">🌸</div><div class="bhead"><h3>Festivalmarkt</h3><span class="badge cream">Struinen</span></div>
-        <p>Hippie &amp; vintage: kleding, accessoires, platen en woonvondsten. Struinen tot je iets vindt.</p></div>
-      <div class="card doe rv"><div class="ico">🍔</div><div class="bhead"><h3>Foodtrucks</h3><span class="badge">Zoet &amp; hartig</span></div>
-        <p>Van hartige klassiekers tot zoete lekkernijen, met een fris glas erbij.</p></div>
-      <div class="card doe rv"><div class="ico">💈</div><div class="bhead"><h3>Barberbus &amp; kids</h3><span class="badge sage">Kids corner</span></div>
-        <p>Even in het scheermes? En voor de kleinsten een eigen kids-corner.</p></div>
-    </div>
+    <div class="grid g3" data-cl="doen"><div class="card doe rv"><div class="ico">🎸</div><div class="bhead"><h3>Live bands</h3><span class="badge coral">Hele dag</span></div><p>Van swingende sixties en rockende seventies tot de lekkerste eighties. De hele middag en avond een flinke dosis good old rock-’n-roll!</p></div><div class="card doe rv"><div class="ico">🚗</div><div class="bhead"><h3>Oldtimers</h3><span class="badge">EYE CANDY</span></div><p>Van ronkende Amerikaanse V8’s tot de mooiste oldtimers en stoere motoren. Overal op het festivalterrein kom je bijzondere exemplaren tegen.</p></div><div class="card doe rv"><div class="ico">🌸</div><div class="bhead"><h3>Ibiza Market</h3><span class="badge sage">Struinen</span></div><p>Lekker struinen over de enige echte Ibiza Market, tussen boho kleding, sieraden, vintage pareltjes en de leukste spullen voor in huis.</p></div><div class="card doe rv"><div class="ico">🍔</div><div class="bhead"><h3>Food &amp; drinks</h3><span class="badge sage">Yummy</span></div><p>Van lekkere burgers tot zoete verwennerij bij de foodtrucks. Haal een drankje bij de bar en geniet ondertussen van de livemuziek!</p></div><div class="card doe rv"><div class="ico">💈</div><div class="bhead"><h3>Barberbus</h3><span class="badge">stay sharp</span></div><p>Een frisse coupe, een strak geschoren baard of een echte oldschool look? Neem plaats in de barberbus en laat je onder handen nemen.</p></div><div class="card doe rv"><div class="ico">🕰️</div><div class="bhead"><h3>tijden</h3><span class="badge coral">good times</span></div><p>Van 15.00 tot 22.00 is het één en al gezelligheid op het festivalterrein. Kom lekker struinen, dansen, eten, drinken en geniet tot in de avond!</p></div></div>
   </div>
 </section>
 
-<svg class="wave mustard" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C150,4 250,44 400,26 C550,8 650,44 800,28 C950,12 1050,40 1200,22 L1200,46 L0,46 Z" fill="currentColor" opacity=".55"/><path d="M0,38 C150,16 250,50 400,34 C550,18 650,50 800,36 C950,22 1050,48 1200,32 L1200,46 L0,46 Z" fill="currentColor"/></svg>
+<svg class="wave mustard" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C150,4 250,44 400,26 C550,8 650,44 800,28 C950,12 1050,40 1200,22 L1200,46 L0,46 Z" fill="currentColor" opacity=".55"></path><path d="M0,38 C150,16 250,50 400,34 C550,18 650,50 800,36 C950,22 1050,48 1200,32 L1200,46 L0,46 Z" fill="currentColor"></path></svg>
 
 <!-- OLDTIMERS -->
 <section id="oldtimers">
   <div class="wrap split">
     <figure class="photo tilt-l rv" style="order:-1">
-      <img data-ci="oldtimers.foto" src="img/cars.jpg" alt="Rij glimmende klassieke auto's op het gras in het gouden avondlicht" width="1000" height="747" loading="lazy" />
+      <img data-ci="oldtimers.foto" src="img/u/oldtimers-foto-202612291331-7jd7.jpg" alt="Rij glimmende klassieke auto's op het gras in het gouden avondlicht" width="1000" height="747" loading="lazy">
     </figure>
     <div class="rv floatpanel">
-      <p class="eyebrow" data-c="oldtimers.kopje">Oldtimers</p>
-      <h2 class="sec" data-c="oldtimers.titel">Chroom in het gras</h2>
-      <div class="ptxt" data-cp="oldtimers.tekst"><p>Van een strak gepoetste Amerikaan tot een brommer met verhalen: het hele terrein staat vol
-        klassiekers. Eigenaren staan er gewoon bij, dus vraag gerust door — de mooiste verhalen
-        staan niet op het bordje.</p></div>
-      <p class="lead" data-c="oldtimers.afsluiter">Volledig gerestaureerd of juist met karakter — alles mag er zijn.</p>
-      <p class="btn-row"><a class="btn" href="#meedoen" data-ck="oldtimers.knop">Meld je klassieker aan →</a></p>
+      <p class="eyebrow" data-c="oldtimers.kopje"></p>
+      <h2 class="sec" data-c="oldtimers.titel">Old but Gold</h2>
+      <div class="ptxt" data-cp="oldtimers.tekst"><p>Heb je een mooie oldtimer? Dan mag jouw trots natuurlijk niet ontbreken op Festival op Wielen! Meld je aan voor een plekje op het festivalterrein, tussen andere liefhebbers, met de hele middag en avond livemuziek, foodtrucks, gezellige barretjes en de enige echte Ibiza Market. Een heerlijk dagje uit voor jou, je vrienden én je klassieker!</p></div>
+      <p class="lead" data-c="oldtimers.afsluiter"></p>
+      <p class="btn-row"><a class="btn" href="#meedoen" data-ck="oldtimers.knop">Meld je oldtimer aan →</a></p>
     </div>
   </div>
 </section>
@@ -523,20 +484,14 @@ h2.sec:hover .ch{animation:wiggle .55s ease both;animation-delay:calc(var(--i) *
 <section id="lineup">
   <div class="wrap split">
     <figure class="photo tilt-l rv" style="order:-1">
-      <img data-ci="lineup.foto" src="img/band.jpg" alt="Band op het podium met dansend publiek in de schemering" width="1000" height="747" loading="lazy" />
+      <img data-ci="lineup.foto" src="img/u/lineup-foto-202612291331-qtb4.jpg" alt="Band op het podium met dansend publiek in de schemering" width="1000" height="747" loading="lazy">
     </figure>
     <div class="rv floatpanel">
-      <p class="eyebrow" data-c="lineup.kopje">Line-up</p>
-      <h2 class="sec" data-c="lineup.titel">De hele dag muziek</h2>
-      <p class="subbadges" data-cl="lineupLabels"><span class="badge coral">Onder voorbehoud</span> <span class="badge cream">Concept-invulling</span></p>
-      <div class="card" style="margin-top:18px;padding:10px 20px" data-cl="acts">
-        <div class="slot"><span class="time">15:00</span><span class="who">DJ Vinyl</span><span class="what">Sixties &amp; seventies platen</span></div>
-        <div class="slot"><span class="time">16:30</span><span class="who">Woodstock Tribute</span><span class="what">Flower power classics</span></div>
-        <div class="slot"><span class="time">18:30</span><span class="who">Drukwerk</span><span class="what">Nederpop &amp; meezingers</span></div>
-        <div class="slot"><span class="time">20:30</span><span class="who">Rock-'n-roll act</span><span class="what">Dansvloer vol</span></div>
-        <div class="slot"><span class="time">22:30</span><span class="who">Afterparty</span><span class="what">Tot de lichten aan gaan</span></div>
-      </div>
-      <p style="font-size:14px;opacity:.75;margin-top:12px" data-c="lineup.voetnoot">Indicatieve invulling voor dit concept — namen en tijden onder voorbehoud.</p>
+      <p class="eyebrow" data-c="lineup.kopje"></p>
+      <h2 class="sec" data-c="lineup.titel">The Line-up</h2>
+      <p class="subbadges" data-cl="lineupLabels" style="display: none;"></p>
+      <div class="card" style="margin-top:18px;padding:10px 20px" data-cl="acts"><div class="slot"><span class="time"></span><span class="who">Coffin Dodgers</span><span class="what">Johnny Cash</span></div><div class="slot"><span class="time"></span><span class="who">ROUSTABOUTS</span><span class="what">Rock &amp; Roll</span></div><div class="slot"><span class="time"></span><span class="who">45 miles</span><span class="what">Golden Earring</span></div><div class="slot"><span class="time"></span><span class="who">The Explosion Rockets</span><span class="what">Rock &amp; Roll</span></div><div class="slot"><span class="time"></span><span class="who">Creedence Commotion Revival</span><span class="what">CCR</span></div></div>
+      <p style="font-size:14px;opacity:.75;margin-top:12px" data-c="lineup.voetnoot">In St. Willebrord staat Creedence Commotion Revival op het podium in plaats van 45 Miles. Hou onze socials in de gaten voor de line-up per editie!</p>
     </div>
   </div>
 </section>
@@ -545,35 +500,29 @@ h2.sec:hover .ch{animation:wiggle .55s ease both;animation-delay:calc(var(--i) *
 <section>
   <div class="wrap split">
     <div class="rv floatpanel">
-      <p class="eyebrow" data-c="eten.kopje">Eten &amp; drinken</p>
-      <h2 class="sec" data-c="eten.titel">Foodtrucks &amp; koud bier</h2>
-      <div class="ptxt" data-cp="eten.tekst"><p>Een rij foodtrucks langs het terrein, een caravanbar in het midden en genoeg plek om
-        neer te ploffen. Van burgers en friet tot iets zoets voor later op de avond.</p></div>
-      <p class="lead" data-c="eten.afsluiter">Blijf plakken tot de lampjes aangaan.</p>
+      <p class="eyebrow" data-c="eten.kopje"></p>
+      <h2 class="sec" data-c="eten.titel">Foodtrucks &amp; drankjes</h2>
+      <div class="ptxt" data-cp="eten.tekst"><p>Lekker eten, een drankje erbij en genieten van de livemuziek. Met diverse lekkere foodtrucks en barretjes is er voor ieder wat wils. Even bijkletsen, lekker zitten of met een drankje in de hand genieten van de festivalsfeer!</p></div>
+      <p class="lead" data-c="eten.afsluiter"></p>
     </div>
     <figure class="photo tilt rv">
-      <img data-ci="eten.foto" src="img/food.jpg" alt="Foodtrucks en een caravanbar met lampjes in de avond" width="1000" height="747" loading="lazy" />
+      <img data-ci="eten.foto" src="img/u/eten-foto-202612291341-rkey.jpg" alt="Foodtrucks en een caravanbar met lampjes in de avond" width="1000" height="747" loading="lazy">
     </figure>
   </div>
 </section>
 
-<svg class="wave sage" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C150,4 250,44 400,26 C550,8 650,44 800,28 C950,12 1050,40 1200,22 L1200,46 L0,46 Z" fill="currentColor" opacity=".55"/><path d="M0,38 C150,16 250,50 400,34 C550,18 650,50 800,36 C950,22 1050,48 1200,32 L1200,46 L0,46 Z" fill="currentColor"/></svg>
+<svg class="wave sage" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C150,4 250,44 400,26 C550,8 650,44 800,28 C950,12 1050,40 1200,22 L1200,46 L0,46 Z" fill="currentColor" opacity=".55"></path><path d="M0,38 C150,16 250,50 400,34 C550,18 650,50 800,36 C950,22 1050,48 1200,32 L1200,46 L0,46 Z" fill="currentColor"></path></svg>
 
 <!-- PRAKTISCH -->
 <section id="praktisch">
-  <div class="boltwrap" aria-hidden="true"><svg class="bolt2 r" viewBox="0 0 60 120"><defs><pattern id="ht2" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="#F6C445"/></pattern></defs><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="#B4552B"/><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="url(#ht2)" opacity=".85"/></svg><svg class="bolt2 l" viewBox="0 0 60 120"><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="#EF8A2E" opacity=".75"/><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="url(#ht2)" opacity=".7"/></svg></div>
+  <div class="boltwrap" aria-hidden="true"><svg class="bolt2 r" viewBox="0 0 60 120"><defs><pattern id="ht2" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="#F6C445"></circle></pattern></defs><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="#B4552B"></polygon><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="url(#ht2)" opacity=".85"></polygon></svg><svg class="bolt2 l" viewBox="0 0 60 120"><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="#EF8A2E" opacity=".75"></polygon><polygon points="34,0 8,62 27,62 20,120 54,48 33,48" fill="url(#ht2)" opacity=".7"></polygon></svg></div>
   <div class="wrap">
-    <span class="sticker spin hide-sm" style="left:5vw;top:14px;transform:rotate(9deg)" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50.00,0.00 55.62,10.90 64.09,2.03 66.41,14.07 77.03,7.94 75.87,20.15 87.79,17.26 83.23,28.64 95.48,29.23 87.90,38.87 99.49,42.88 89.50,50.00 99.49,57.12 87.90,61.13 95.48,70.77 83.23,71.36 87.79,82.74 75.87,79.85 77.03,92.06 66.41,85.93 64.09,97.97 55.62,89.10 50.00,100.00 44.38,89.10 35.91,97.97 33.59,85.93 22.97,92.06 24.13,79.85 12.21,82.74 16.77,71.36 4.52,70.77 12.10,61.13 0.51,57.12 10.50,50.00 0.51,42.88 12.10,38.87 4.52,29.23 16.77,28.64 12.21,17.26 24.13,20.15 22.97,7.94 33.59,14.07 35.91,2.03 44.38,10.90" fill="#EE7B62"/><circle cx="50" cy="50" r="33" fill="none" stroke="#FFF9EC" stroke-width="2.5" stroke-dasharray="4 3"/></svg><b data-cm="praktisch.sticker">Za 17<br>april</b></span>
+    <span class="sticker spin hide-sm" style="left:5vw;top:14px;transform:rotate(9deg)" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50.00,0.00 55.62,10.90 64.09,2.03 66.41,14.07 77.03,7.94 75.87,20.15 87.79,17.26 83.23,28.64 95.48,29.23 87.90,38.87 99.49,42.88 89.50,50.00 99.49,57.12 87.90,61.13 95.48,70.77 83.23,71.36 87.79,82.74 75.87,79.85 77.03,92.06 66.41,85.93 64.09,97.97 55.62,89.10 50.00,100.00 44.38,89.10 35.91,97.97 33.59,85.93 22.97,92.06 24.13,79.85 12.21,82.74 16.77,71.36 4.52,70.77 12.10,61.13 0.51,57.12 10.50,50.00 0.51,42.88 12.10,38.87 4.52,29.23 16.77,28.64 12.21,17.26 24.13,20.15 22.97,7.94 33.59,14.07 35.91,2.03 44.38,10.90" fill="#EE7B62"></polygon><circle cx="50" cy="50" r="33" fill="none" stroke="#FFF9EC" stroke-width="2.5" stroke-dasharray="4 3"></circle></svg><b data-cm="praktisch.sticker"></b></span>
     <div class="center rv" style="margin-bottom:32px">
-      <p class="eyebrow" data-c="praktisch.kopje">Praktisch</p>
+      <p class="eyebrow" data-c="praktisch.kopje"></p>
       <h2 class="sec" data-c="praktisch.titel">Waar &amp; wanneer</h2>
     </div>
-    <div class="info rv" data-cl="kaarten">
-      <div class="card"><div class="k">Datum</div><div class="v">Za 17 april<small>2027</small></div></div>
-      <div class="card"><div class="k">Tijd</div><div class="v">15:00–00:00<small>Loop binnen wanneer je wilt</small></div></div>
-      <div class="card"><div class="k">Locatie</div><div class="v">Zevenbergen<small>Oude Suikerfabriek · Blokweg</small></div></div>
-      <div class="card"><div class="k">Entree</div><div class="v">Gratis<small><span class="badge">Ook de kids</span></small></div></div>
-    </div>
+    <div class="info rv" data-cl="kaarten"><div class="card"><div class="k">zevenbergen</div><div class="v">17 april ‘27<small>KRISTALLAAN</small></div></div><div class="card"><div class="k">Sint Willebrord</div><div class="v">1 MEI ‘27<small>PROCESSIEPARK</small></div></div><div class="card"><div class="k">RIDDERKERK</div><div class="v">29 MEI ‘27<small>VV RIJSOORD</small></div></div><div class="card"><div class="k">Entree</div><div class="v">Gratis<small><span class="badge">15:00 - 22:00</span></small></div></div></div>
   </div>
 </section>
 
@@ -581,12 +530,9 @@ h2.sec:hover .ch{animation:wiggle .55s ease both;animation-delay:calc(var(--i) *
 <section id="meedoen" class="cta">
   <div class="wrap rv">
     <h2 class="sec" data-c="meedoen.titel">Kom je met je oldtimer?</h2>
-    <p class="lead" style="max-width:640px;margin:0 auto 26px" data-c="meedoen.tekst">
-      Auto, motor of brommer — meld 'm aan en zet 'm zaterdag tussen de klassiekers.
-      Deelname is gratis, plek is beperkt.
-    </p>
+    <p class="lead" style="max-width:640px;margin:0 auto 26px" data-c="meedoen.tekst">Heb jij een mooie oldtimer of motor van vóór 1987? Dan mag jouw trots natuurlijk niet ontbreken op Festival op Wielen! Deelname is gratis, maar meld je wel op tijd aan, want vol is vol!</p>
     <a class="btn coral" href="#contact" data-ck="meedoen.knop1">Meld je voertuig aan</a>
-    <a class="btn ghost" href="#contact" style="margin-left:10px" data-ck="meedoen.knop2">Standhouder worden</a>
+    <a class="btn ghost" href="#contact" style="margin-left: 10px; display: none;" data-ck="meedoen.knop2"></a>
   </div>
 </section>
 
@@ -595,28 +541,21 @@ h2.sec:hover .ch{animation:wiggle .55s ease both;animation-delay:calc(var(--i) *
     <div class="fgrid">
       <div>
         <h4 data-c="algemeen.naam">Festival op Wielen</h4>
-        <p style="margin:0"><span data-c="footer.omschrijving">Een dag waar auto's, muziek en gezelligheid samenkomen.</span><br>
-        <span data-c="footer.adres">Oude Suikerfabriek · Blokweg · Zevenbergen (Moerdijk)</span></p>
+        <p style="margin:0"><span data-c="footer.omschrijving"></span><br>
+        <span data-c="footer.adres">STADIONSTRAAT 11C11 BREDA</span></p>
       </div>
       <div>
         <h4 data-c="footer.kopOrganisatie">Organisatie</h4>
         <p style="margin:0"><span data-c="footer.organisatie">Nezz Events</span><br>
-        <a href="mailto:nezzevents@gmail.com" data-ce="footer.email">nezzevents@gmail.com</a><br>
+        <a href="mailto:festivalopwielen@gmail.com" data-ce="footer.email">festivalopwielen@gmail.com</a><br>
         <a href="tel:+31611956885" data-ct="footer.telefoon">06 11 95 68 85</a></p>
       </div>
       <div>
         <h4 data-c="footer.kopVolgen">Volg het festival</h4>
-        <p style="margin:0" data-cl="footerLinks">
-          <a href="https://www.facebook.com/festivalopwielen/" target="_blank" rel="noopener">Facebook</a><br>
-          <a href="https://www.festivalopwielen.nl" target="_blank" rel="noopener">festivalopwielen.nl</a>
-        </p>
+        <p style="margin:0" data-cl="footerLinks"><a href="https://www.facebook.com/festivalopwielen/" target="_blank" rel="noopener">Facebook</a><br><a href="https://instagram.com/festivalopwielen" target="_blank" rel="noopener">Instagram</a></p>
       </div>
     </div>
-    <p class="disclaim">
-      <strong>Concept.</strong> Deze pagina is een niet-openbare ontwerpstudie, gemaakt ter illustratie.
-      Het is geen officiële uiting van Festival op Wielen of Nezz Events. Line-up, tijden en teksten
-      zijn deels ingevuld als voorbeeld. Beelden kunnen AI-gegenereerd zijn en tonen dan niet het werkelijke evenement.
-    </p>
+    <p class="disclaim">Sfeerbeelden kunnen met AI gemaakt zijn.</p>
   </div>
 </footer>
 
@@ -869,10 +808,6 @@ h2.sec:hover .ch{animation:wiggle .55s ease both;animation-delay:calc(var(--i) *
       ho=lit('lit'); eo=lit('lit'); io=lit('in');
     }
     if(!rendered){
-      /* nog geen content.json binnen: vul tickers en carrousel vanuit de pagina zelf */
-      tickers({tickers:{
-        boven:['Live bands','Oldtimers','Foodtrucks','Festivalmarkt','Retro campers','Gratis entree'],
-        onder:['Zaterdag 17 april ’27','Zevenbergen','Gratis entree','Oude Suikerfabriek']}});
       startStack();
     }
     observeAll();
