@@ -362,20 +362,7 @@ h2.sec:hover .ch{animation:wiggle .55s ease both;animation-delay:calc(var(--i) *
 .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
 
-/* ---------- gate ---------- */
-#gate{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;
-  padding:22px;background:
-    radial-gradient(120% 90% at 50% 0%, #FFE9CE 0%, #FDF2DF 55%, #F1DCBC 100%);}
-#gate .gcard{max-width:440px;width:100%;text-align:center}
-#gate .gtitle{font-family:var(--f-disp);font-size:clamp(30px,7vw,46px);line-height:.95;
-  color:var(--coral-2);text-shadow:3px 4px 0 var(--mustard),6px 8px 0 var(--sh);margin:0 0 8px}
-#gate input{width:100%;margin:18px 0 6px;padding:15px 18px;font-family:var(--f-post);
-  font-size:20px;letter-spacing:.16em;text-align:center;text-transform:uppercase;
-  border:3px solid var(--brown);border-radius:14px;background:var(--cream-2);color:var(--brown)}
-#gate input:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 4px rgba(238,123,98,.28)}
-#gate .err{min-height:22px;color:var(--coral-2);font-weight:900;font-size:14px;margin-top:8px}
 .hidden{display:none !important}
-body.locked{overflow:hidden}
 /* ---------- voorbeeld in het beheer-CMS ---------- */
 .preview .rv{opacity:1 !important;transform:none !important}
 .preview h2.sec .ch{opacity:1 !important;transform:none !important}
@@ -385,24 +372,7 @@ body.locked{overflow:hidden}
 @keyframes fowflash{0%,100%{outline-color:#E2563E}50%{outline-color:#F6C445}}
 </style>
 </head>
-<body class="locked">
-
-<!-- ============ CODE GATE ============ -->
-<div id="gate">
-  <div class="gcard card">
-    <svg class="peace" viewBox="0 0 100 100" style="width:56px;height:56px;margin:0 auto 10px" aria-hidden="true">
-      <circle cx="50" cy="50" r="42" fill="none" stroke="#4B2A18" stroke-width="9"/>
-      <path d="M50 8v84M50 50 20 80M50 50l30 30" fill="none" stroke="#4B2A18" stroke-width="9" stroke-linecap="round"/>
-    </svg>
-    <h1 class="gtitle">Even je code</h1>
-    <p style="margin:6px 0 0;font-weight:700">Deze conceptpagina is besloten.</p>
-    <form id="gform" autocomplete="off">
-      <input id="gcode" type="password" inputmode="text" placeholder="CODE" aria-label="Toegangscode" />
-      <div class="err" id="gerr" role="alert"></div>
-      <button class="btn coral" type="submit" style="width:100%;justify-content:center">Naar het concept</button>
-    </form>
-  </div>
-</div>
+<body>
 
 <!-- ============ SITE ============ -->
 <div id="site" class="hidden">
@@ -654,8 +624,7 @@ body.locked{overflow:hidden}
 
 <script>
 (function(){
-  var CODE='vanessa', KEY='fow_ok';
-  var gate=document.getElementById('gate'), site=document.getElementById('site');
+  var site=document.getElementById('site');
 
   /* Voorbeeldmodus: alleen als deze pagina binnen het beheer-CMS (zelfde site) draait. */
   var PREVIEW=(function(){
@@ -842,11 +811,8 @@ body.locked{overflow:hidden}
     next();
   }
 
-  /* ================= toegang ================= */
-  function open_(){
-    gate.classList.add('hidden'); site.classList.remove('hidden');
-    document.body.classList.remove('locked'); boot();
-  }
+  /* ================= tonen ================= */
+  function open_(){ site.classList.remove('hidden'); boot(); }
   if(PREVIEW){
     document.documentElement.classList.add('preview');
     window.FOW={
@@ -868,19 +834,10 @@ body.locked{overflow:hidden}
     fetch('content.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'})
       .then(function(r){ return r.ok?r.json():null; })
       .then(function(c){ if(c) render(c); })
-      .catch(function(){ /* geen inhoud? dan blijft de ingebouwde tekst staan */ });
-    try{ if(sessionStorage.getItem(KEY)==='1') open_(); }catch(e){}
+      .catch(function(){ /* geen inhoud? dan blijft de ingebouwde tekst staan */ })
+      .then(open_);
+    setTimeout(open_,4000);   /* trage verbinding: niet eindeloos op de inhoud wachten */
   }
-  document.getElementById('gform').addEventListener('submit',function(e){
-    e.preventDefault();
-    var v=(document.getElementById('gcode').value||'').trim().toLowerCase();
-    if(v===CODE){ try{sessionStorage.setItem(KEY,'1');}catch(e){} open_(); }
-    else{
-      document.getElementById('gerr').textContent='Die code klopt niet — probeer het nog eens.';
-      document.getElementById('gcode').value='';
-      document.getElementById('gcode').focus();
-    }
-  });
 
   /* ================= animaties ================= */
   var booted=false, io=null, ho=null, eo=null;
