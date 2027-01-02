@@ -7175,7 +7175,14 @@
         ]
       },
       "bass": {
-        "chords": "GEEN OPLOOPJE BIJ BREAK!"
+        "chords": "GEEN OPLOOPJE BIJ BREAK!",
+        "images": [
+          {
+            "image": "assets/repertoire/sweet-rockin-angel-bass-myempk4i-0.jpg",
+            "imageThumb": "assets/repertoire/sweet-rockin-angel-bass-myempk4i-0-thumb.jpg",
+            "label": "25686C7D-3A0D-44FE-9EFD-3247459A60F9_1_105_c"
+          }
+        ]
       },
       "drums": {
         "images": [
