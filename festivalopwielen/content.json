@@ -238,7 +238,7 @@
     "tekst": "Heb jij een mooie oldtimer of motor van vóór 1987? Dan mag jouw trots natuurlijk niet ontbreken op Festival op Wielen! Deelname is gratis, maar meld je wel op tijd aan, want vol is vol!",
     "knop1": {
       "tekst": "Meld je voertuig aan",
-      "link": "#contact"
+      "link": "mailto:festivalopwielen@gmail.com?subject=Voertuig%20aanmelden"
     },
     "knop2": {
       "tekst": "",
