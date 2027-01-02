@@ -1,0 +1,5 @@
+/* Lettertypen van Google Fonts (SIL Open Font License), lokaal geplaatst. */
+@font-face{font-family:'Anton';font-weight:400;font-display:swap;src:url(anton.woff2) format('woff2')}
+@font-face{font-family:'Rubik Bubbles';font-weight:400;font-display:swap;src:url(rubik-bubbles.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:400 900;font-display:swap;src:url(nunito.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:italic;font-weight:700;font-display:swap;src:url(nunito-italic.woff2) format('woff2')}
