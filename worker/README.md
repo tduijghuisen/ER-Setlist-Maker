@@ -81,13 +81,13 @@ address revokes it immediately (existing sessions included).
 
 | Role | Who | May read | May write |
 |------|-----|----------|-----------|
-| `band` | `ALLOWED_EMAILS` | `data/`, `assets/`, `concept/fow/content.json` | `data/`, `assets/`, festival content + photos |
-| `fow` | `FOW_EMAILS` | `concept/fow/content.json` only | `concept/fow/content.json` and **new** photos `concept/fow/img/u/<name>.jpg\|png` |
+| `band` | `ALLOWED_EMAILS` | `data/`, `assets/`, `festivalopwielen/content.json` | `data/`, `assets/`, festival content + photos |
+| `fow` | `FOW_EMAILS` | `festivalopwielen/content.json` only | `festivalopwielen/content.json` and **new** photos `festivalopwielen/img/u/<name>.jpg\|png` |
 
 `fow` editors cannot overwrite existing files, touch the page code, the band data
 or the booking pipeline. A `content.json` that is not valid JSON (or lacks `hero`)
 is refused, so a publish can never break the festival page.
 
-The festival CMS lives at `/concept/fow/beheer/` and keeps its own session
+The festival CMS lives at `/festivalopwielen/beheer/` and keeps its own session
 (`fow_session`), separate from the band CMS.
 

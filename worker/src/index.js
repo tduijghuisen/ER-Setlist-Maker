@@ -12,8 +12,8 @@
 //   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GITHUB_TOKEN, SESSION_SECRET,
 //   ALLOWED_EMAILS  (comma-separated list of allowed Google e-mails — band members)
 //   FOW_EMAILS      (optional, comma-separated — Festival op Wielen editors. They
-//                    may ONLY read/write concept/fow/content.json and add photos
-//                    under concept/fow/img/u/; nothing else, not the pipeline.)
+//                    may ONLY read/write festivalopwielen/content.json and add photos
+//                    under festivalopwielen/img/u/; nothing else, not the pipeline.)
 //   EXTRA_ORIGINS   (optional, comma-separated extra site origins allowed to use
 //                    this Worker, e.g. a future own domain for the festival site)
 
@@ -116,8 +116,13 @@ function roleOf(email, env) {
   if (fowEmails(env).includes(email)) return "fow";
   return null;
 }
-const FOW_CONTENT = "concept/fow/content.json";
-const FOW_UPLOAD = /^concept\/fow\/img\/u\/[a-z0-9][a-z0-9-]{0,80}\.(jpg|png)$/;
+const FOW_CONTENT = "festivalopwielen/content.json";
+const FOW_UPLOAD = /^festivalopwielen\/img\/u\/[a-z0-9][a-z0-9-]{0,80}\.(jpg|png)$/;
+// The festival site moved from concept/fow/ to festivalopwielen/. A CMS tab that was
+// still open on the old address keeps working: its paths are mapped to the new folder.
+function currentPath(p) {
+  return typeof p === "string" ? p.replace(/^concept\/fow\//, "festivalopwielen/") : p;
+}
 function cleanPath(p) {
   return typeof p === "string" && /^[\w\-./]+$/.test(p) && !p.includes("..") && !p.startsWith("/");
 }
@@ -330,7 +335,7 @@ export default {
       if (!s) return json({ ok: false, error: "unauthorized" }, 401, origin);
       const role = roleOf(s.email, env);
       if (!role) return json({ ok: false, error: "no access" }, 401, origin);
-      const p = url.searchParams.get("path") || "";
+      const p = currentPath(url.searchParams.get("path") || "");
       if (!canRead(role, p)) return json({ ok: false, error: "forbidden path" }, 403, origin);
       try {
         const content = await readFile(env, p);
@@ -359,6 +364,7 @@ export default {
         if (!f || typeof f.path !== "string" || typeof f.base64 !== "string") {
           return json({ ok: false, error: "bad file: " + (f && f.path) }, 400, origin);
         }
+        f.path = currentPath(f.path);
         if (!canWrite(role, f.path)) {
           return json({ ok: false, error: "forbidden path: " + f.path }, 403, origin);
         }

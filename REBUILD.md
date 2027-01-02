@@ -120,7 +120,7 @@ cd worker && npx wrangler deploy
 | `GITHUB_TOKEN` | fine-grained PAT, repo `ER-Setlist-Maker`, **Contents: Read and write** |
 | `SESSION_SECRET` | random 32-byte hex (`openssl rand -hex 32`) |
 | `ALLOWED_EMAILS` | comma-separated allowed Google e-mails |
-| `FOW_EMAILS` | *(optional)* Festival op Wielen editors — may only edit `concept/fow/content.json` + add photos |
+| `FOW_EMAILS` | *(optional)* Festival op Wielen editors — may only edit `festivalopwielen/content.json` + add photos |
 | `EXTRA_ORIGINS` | *(optional)* extra site origins (e.g. a future own festival domain) |
 
 The **workers.dev subdomain** must be registered once for the account (this was done via
