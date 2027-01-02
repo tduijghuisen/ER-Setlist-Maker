@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bouwt het zelfstandige pakket voor festivalopwielen.nl uit concept/fow (origin/main).
+"""Bouwt het zelfstandige pakket voor festivalopwielen.nl uit festivalopwielen/ (origin/main).
 
 Gebruik:  python3 build.py <repo> <uitvoermap>
 Resultaat: website + beheer voor gewone webhosting met PHP 7.4 of hoger. Geen GitHub,
@@ -13,9 +13,9 @@ SITE = 'https://festivalopwielen.nl/'
 SLOT = '<?php exit; ?>\n'
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + '/beheer/prive/versies')
 tmp = OUT + '.src'; shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
-tar = subprocess.check_output(['git', '-C', REPO, 'archive', 'origin/main', 'concept/fow'])
+tar = subprocess.check_output(['git', '-C', REPO, 'archive', 'origin/main', 'festivalopwielen'])
 tarfile.open(fileobj=io.BytesIO(tar)).extractall(tmp, filter='data')
-src = tmp + '/concept/fow'
+src = tmp + '/festivalopwielen'
 shutil.copytree(src + '/img', OUT + '/img'); shutil.copytree(HIER + '/fonts', OUT + '/fonts')
 c = json.load(open(src + '/content.json', encoding='utf-8')); c['_door'] = 'beheer'
 open(OUT + '/content.json', 'w', encoding='utf-8').write(json.dumps(c, ensure_ascii=False, indent=2) + '\n')
@@ -30,7 +30,6 @@ GF = r'<link rel="preconnect" href="https://fonts.googleapis.com">\n.*?<link hre
 
 # ---------------------------------------------------------------- website
 h = Tekst(open(src + '/index.html', encoding='utf-8').read())
-h.sub(r'<meta name="robots"[^>]*>\n', '')
 h.sub(r'<title>.*?</title>', '<title>@@TITEL@@</title>')
 h.sub(r'<meta name="description"[^>]*>', f'''<meta name="description" content="@@OMSCHRIJVING@@" />
 <link rel="canonical" href="{SITE}" />
@@ -42,19 +41,13 @@ h.sub(r'<meta name="description"[^>]*>', f'''<meta name="description" content="@
 <meta property="og:description" content="@@OMSCHRIJVING@@" />
 <meta property="og:image" content="{SITE}img/hero.jpg" />''')
 h.sub(GF, '<link href="fonts/fonts.css" rel="stylesheet">')
-h.sub(r'<body class="locked">.*?<div id="site" class="hidden">', '<body>\n<div id="site">')
-h.sub(r'<div class="conceptbar">.*?</div>\n', '')
-h.sub(r'/\* -+ concept ribbon -+ \*/.*?(?=/\* -+ nav)', '')
-h.sub(r'/\* -+ gate -+ \*/.*?(?=\.hidden\{)', '')
-h.sub(r'<p class="disclaim">.*?</p>', '<p class="disclaim">Sfeerbeelden kunnen met AI gemaakt zijn.</p>')
-h.sub(r"  var CODE='vanessa'.*?\n.*?\n", "  var INHOUD=@@INHOUD@@;\n")
+h.rep('<div id="site" class="hidden">', '<div id="site">')
+h.sub(r"  var site=document.getElementById\('site'\);\n", "  var INHOUD=@@INHOUD@@;\n")
 # na PREVIEW: render ophangen aan het beheer, of meteen de inhoud tonen
-h.sub(r"  function open_\(\)\{.*?\n  \}\n", "")
+h.sub(r"  function open_\(\)\{[^\n]*\n", "")
 h.rep("    open_();\n  } else {", "  } else {")
-h.sub(r"(?<=  \} else \{\n).*?\n  \}\n  document\.getElementById\('gform'\).*?\n  \}\);\n", "    render(INHOUD);\n  }\n")
-h.sub(r'/\* =+ toegang =+ \*/', '/* ================= tonen ================= */')
+h.sub(r"(?<=  \} else \{\n).*?\n  \}\n(?=\n  /\* =+ animaties)", "    render(INHOUD);\n  }\n")
 h.rep("  }\n})();\n</script>", "  }\n  boot();\n})();\n</script>")
-h.sub(r"(?<=    if\(!rendered\)\{\n).*?(?=      startStack\(\);)", '')
 # lege onderdelen niet tonen
 h.rep("function setText(el,v){\n    if(v==null) return;",
       "function setText(el,v){\n    if(v==null) return;\n    if(el.matches('.nav li a')) el.parentNode.style.display=String(v).trim()?'':'none';")
@@ -181,7 +174,6 @@ g.sub(r'(?<=<h2 id="inloggen">1\. Inloggen</h2>\n).*?(?=  <h2 id="scherm">)', ''
 g.rep('Gelukt! Na 1 à 2 minuten verschijnt <b>✅ Staat online</b>.', 'Gelukt! Je wijzigingen staan online.')
 g.sub(r'    <li>Het duurt <b>1 à 2 minuten</b>.*?</li>\n', '    <li>Je wijzigingen staan <b>meteen</b> op de website.</li>\n')
 g.rep('<td>Geen paniek: pas het aan en publiceer opnieuw.</td>', '<td>Klik onder de onderdelen op <span class="k">🕘 Vorige versies</span>. Zet een eerdere versie klaar, bekijk hem in het voorbeeld en publiceer. De laatste 40 versies worden bewaard.</td>')
-g.rep(', de achtergrondvideo, en zolang dit een conceptpagina is ook de toegangscode, de balk "Conceptpresentatie" en de kleine lettertjes onderaan.', ', de achtergrondvideo en de kleine lettertjes onderaan.')
 g.rep('<p>Wacht 1 à 2 minuten en <b>ververs de pagina</b>.', '<p><b>Ververs de pagina</b>.')
 for w in ('explosionrockets', 'à 2 min', 'Google</span>', 'Conceptpres', 'googleapis'): assert w not in g.t, w
 open(OUT + '/beheer/handleiding.html', 'w', encoding='utf-8').write(g.t)
